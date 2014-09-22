@@ -254,9 +254,65 @@ Puedes encontrar el resto de métodos y descripciones más detalladas en la refe
 
 Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola aplicación:
 
+    var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
+    var pillars = require('pillars').global().configure({
+      uploadsDirectory : '../uploads',
+      tempDirectory : '../temp',
+      maxUploadSize : 10*1024*1024,
+      maxGzipSize : 5*1024*1024,
+      htmlErrors : true
+    });
 
-
-
-
-
-
+    var app = new App();
+    app.languages = ['es','en'];
+    app.database = 'PillarsTuto';
+    app.start();
+    app
+      .add(new Pillar({
+        id: 'tools',
+        path: '/'
+      })
+        .add(new Beam({
+          id: 'status',
+          path: '/status'
+        },function(gw){
+          // Mostramos la información de estado actual de nuestra app.
+          gw.send("<pre>"+util.inspect(app.routes,{depth:4})+"</pre>"); // util inspect da formato a un objeto JS para poder mostrarlo como String.
+        }))
+        .add(new Beam({
+          id: 'console.log',
+          path: '/console/log/:varName' // Podremos capturar cualquier ruta con el formato "/console/log/xxx" y recibir como parametro 'xxx'.
+        },function(gw){
+          console.log(global[gw.params.varName]);
+          gw.send('<strong>Ok</strong>');
+        }))
+        .add(new Beam({
+          id: 'removeTools',
+          path: '/tools-off'
+        },function(gw){
+          // Vamos a desmontar el pillar 'tools', para poder volver a trabjar con el lo guardamos en global.
+          global.toolsCopy = app.get('tools');
+          // Pasamos a retirarlo de la App.
+          app.remove('tools');
+          console.log('Se ha desmontado el Pillar "Tools"');
+          gw.send('<strong>Tools desmontado.</strong>');
+        }))
+      )
+      .add(new Pillar({
+        id: 'examples',
+        path: '/'
+      })
+        .add(new Beam({
+          id: 'file',
+          path: '/source'
+        },function(gw){
+          // Envimaos el archivo app.js de la aplicación al cliente.
+          gw.file('app.js','Mi primera aplicación Pillars.js');
+        }))
+        .add(new Beam({
+          id: 'redirection',
+          path: '/redirect'
+        },function(gw){
+          gw.redirect('http://www.google.es');
+        }))
+      )
