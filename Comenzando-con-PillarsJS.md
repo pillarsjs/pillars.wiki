@@ -1,6 +1,8 @@
-# Bienvenido a **PillarsJS**, un framework de desarrollo web en NodeJS.
+# Bienvenido a **PillarsJS**, un framework de desarrollo web modular y escalable en NodeJS.
 
 Pillars se encarga de gestionar la capa de **negociación HTTP** y te ofrece un entorno de **enrutado organizado** junto con una completa **preparación de las solicitudes**.
+
+El módulo *Textualization (t12n)* te permitirá trabajar con múltiples idiomas desde el minuto cero y con *Modelator* podrás crear esquemas de datos capaces de generar sus propias APIs y Backends administrativos con Angular.
 
 ## Preparando el entorno
 
