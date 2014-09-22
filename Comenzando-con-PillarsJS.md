@@ -256,8 +256,8 @@ Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola
 
     var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
     var pillars = require('pillars').global().configure({
-      uploadsDirectory : '../uploads',
-      tempDirectory : '../temp',
+      uploadsDirectory : './uploads',
+      tempDirectory : './temp',
       maxUploadSize : 10*1024*1024,
       maxGzipSize : 5*1024*1024,
       htmlErrors : true
