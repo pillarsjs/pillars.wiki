@@ -357,6 +357,10 @@ app.js
           // Mostramos la información de estado actual de nuestra app.
           gw.send("<pre>"+util.inspect(app.routes,{depth:4})+"</pre>"); // util inspect da formato a un objeto JS para poder mostrarlo como String.
         }))
+        .add(new Beam({id: 'gangway',path: '/request'},function(gw){
+          // Mostramos el objeto gw de la solicitud.
+          gw.send("<pre>"+util.inspect(gw,{depth:4})+"</pre>");
+        }))
         .add(new Beam({id: 'console.log',path: '/console/log/:varName'},function(gw){
           // Podremos capturar cualquier ruta con el formato "/console/log/xxx" y recibir como parametro 'xxx' utilizando el prefijo ':'.
           // Tambien podemos usar el prefijo '*:' para capturar cualquier sucesión de directorios en vez de uno solo.
