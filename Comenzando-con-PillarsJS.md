@@ -102,7 +102,7 @@ Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso
    programar la lógica para responder al cliente, la función recibe como
    primer parámetro un objeto *Gangway*. Los beams atienden por defecto
    las peticiones *GET* en la ruta *'/'* de su pilar, en nuestro ejemplo
-   veríamos un *'hola mundo!'* al teclear *“localhost:3000/”*. Más adelante,
+   veríamos un *'hola mundo!'* al teclear *'localhost:3000/'*. Más adelante,
    en un ejemplo algo más avanzado, veremos como configurar nuestros
    beams.
  - **Gangway(*gw*)**: Gangway es la solicitud de cada usuario ya preparada y
