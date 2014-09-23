@@ -253,10 +253,10 @@ Mientras que App, Pillar y Beam están destinados a la organización de la aplic
 
 Puedes encontrar el resto de métodos y descripciones más detalladas en la referencia.
 
-Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola aplicación:
+Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola aplicación, puedes encontrar el código del template que usamos al final del ejemplo:
 
     var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
-    var pillars = require('../pillars.js').global().configure({
+    var pillars = require('pillars').global().configure({
       uploadsDirectory : './uploads',
       tempDirectory : './temp'
     });
@@ -361,3 +361,21 @@ Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola
           gw.send("<pre>"+util.inspect(global[gw.params.varName],{depth:4})+"</pre>");
         }))
       )
+
+***
+
+    doctype html
+    html(lang=gw.language)
+      // Por defecto se añade a locals el objeto 'gw' actual, la libreria 'util' y la función 't12n' con el idioma actual.
+      head
+        title=title
+        meta(charset="utf-8")
+        meta(http-equiv='X-UA-Compatible', content='IE=edge')
+        meta(name="viewport", content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no")
+        link(rel='stylesheet', href='//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css')
+
+      body
+        .container
+          header#header
+            h1=h1
+          #page!=contents
