@@ -231,7 +231,7 @@ Mientras que App, Pillar y Beam están destinados a la organización de la aplic
    responderá con *false* si el cliente no tiene cacheado el contenido y
    *true* junto con un *304* automáticamente si el cliente ya dispone del
    contenido. La forma ideal de utilizar este método es como condición
-   en una sentencia *if*, de la forma `if(cacheck(new Date())){}`.
+   en una sentencia *if*, de la forma `if(!cacheck(new Date())){}`.
  - **`.authenticate(msg)`**: Nos permite enviar un mensaje de *autenticación HTTP básica* con el código *401*. Podremos comprobar las
    credenciales del usuario en la propiedad `.auth` de Gangway, este
    objeto contendrá el nombre de usuario y contraseña indicados por el
