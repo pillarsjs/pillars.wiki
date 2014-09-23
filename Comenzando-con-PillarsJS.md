@@ -47,7 +47,7 @@ A continuación crearemos nuestra primera aplicación Pillars, una aplicación c
     app.database ='pillarsExampleDb';
     app.start();
 
-Mediante la propiedad `.languages` podremos definir un array de lenguajes, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *[‘en’]*.
+Mediante la propiedad `.languages` podremos definir un array de lenguajes, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
 Utilizando la propiedad `.database` podemos definir la conexión a la base de datos MongoDB de nuestra aplicación, existiendo un método abreviado y otro completo, de forma abreviada podemos indicar solo el nombre de la base de datos y el sistema asumirá que el puerto y host son *localhost:27017*, que es el caso más común en entornos locales, mediante el método completo podremos especificar todos los parametros de conexión mediante un objeto con las propiedades:
 
     {
@@ -61,7 +61,7 @@ Utilizando la propiedad `.database` podemos definir la conexión a la base de da
 Finalmente con el método `.start()` pondremos en funcionamiento nuestra nueva aplicación que por defecto servirá en el puerto *3000* bajo cualquier nombre de host. Podremos especificar estos valores al utilizar `.start()` de la siguiente forma:
 
     app.start(8080); // solo indicando el puerto.
-    app.start(8080,’www.example.com’); // o ambos valores.
+    app.start(8080,'www.example.com'); // o ambos valores.
 
 La clase App tiene tambien un metodo `.stop(callback?)` que nos permitirá detener el servicio y opcionalmente realizar cualquier acción una vez detenido. Llamar a `.start()` en una aplicación ya arrancada equivale a realizar un `.stop()` y volver a iniciar el servicio con los nuevos valores indicados en el comando.
 
@@ -78,14 +78,14 @@ Las propiedades `.languages` y `.database` son propiedades dinámicas que dispar
 Una vez configurado nuestro entorno Pillars y creada una primera App donde trabajar podemos comenzar a añadir rutas y controladores.
 
     var firstPillar = new Pillar();
-    var firstBeam = newBeam(function(gw){gw.send(‘hello world!’);});
+    var firstBeam = newBeam(function(gw){gw.send('hello world!');});
     firstPillar.add(firstBeam);
     app.add(firstPillar);
 
 O lo que es lo mismo, de forma más abreviada:
 
     app.add(new Pillar().add(new Beam(function(gw){
-      gw.send(‘hello world!’);
+      gw.send('hello world!');
     })))
 
 Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso a paso:
@@ -97,12 +97,12 @@ Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso
    pilares se añaden a nuestra aplicación por medio del método `.add()` de
    la clase App. Los pilares pueden configurarse como veremos en
    ejemplos más avanzados pero por ahora solo debemos saber que por
-   defecto actúan en el path *‘/’* de nuestro dominio por defecto.
+   defecto actúan en el path *'/'* de nuestro dominio por defecto.
  - **Beam**: Un beam consiste en una función **manejador** donde podremos
    programar la lógica para responder al cliente, la función recibe como
    primer parámetro un objeto *Gangway*. Los beams atienden por defecto
-   las peticiones *GET* en la ruta *‘/’* de su pilar, en nuestro ejemplo
-   veríamos un *‘hola mundo!’* al teclear *“localhost:3000/”*. Más adelante,
+   las peticiones *GET* en la ruta *'/'* de su pilar, en nuestro ejemplo
+   veríamos un *'hola mundo!'* al teclear *“localhost:3000/”*. Más adelante,
    en un ejemplo algo más avanzado, veremos como configurar nuestros
    beams.
  - **Gangway(*gw*)**: Gangway es la solicitud de cada usuario ya preparada y
@@ -124,23 +124,23 @@ Vamos a crear una app algo más compleja configurando nuestro Pillar y Beam de f
 
     app
       .add(new Pillar({
-        path: ‘/example’
+        path: '/example'
       })
         .add(new Beam({
-          path: ‘/’,
-          method: ‘(get | post)’
+          path: '/',
+          method: '(get | post)'
           session: true,
         },function(gw){
           if(gw.params.reset){gw.session.counter=0;}
           gw.session.counter = gw.session.counter || 0;
           gw.session.counter++;
-          gw.send(‘hello world... ’+gw.session.counter+’ times!’);
+          gw.send('hello world... '+gw.session.counter+' times!');
         }))
         )
 
-Ahora hemos pasado parámetros de configuración, por ejemplo hemos utilizado la propiedad `path` del pilar para que responda a las rutas bajo *‘...dom.com/example’,* esto provocará que nuestro enrutador no pruebe ninguno de los beams que están situados en este pilar cuando el comienzo de la ruta no coincida con la que hemos especificado, permitiendo que las rutas se resuelvan mucho más rápido y de manera organizada, esto lo llamamos **router en dos pasos**.
+Ahora hemos pasado parámetros de configuración, por ejemplo hemos utilizado la propiedad `path` del pilar para que responda a las rutas bajo *'...dom.com/example',* esto provocará que nuestro enrutador no pruebe ninguno de los beams que están situados en este pilar cuando el comienzo de la ruta no coincida con la que hemos especificado, permitiendo que las rutas se resuelvan mucho más rápido y de manera organizada, esto lo llamamos **router en dos pasos**.
 
-En el beam hemos especificado el `path` *‘/’* y los métodos *GET* o *POST* indistintamente, también hemos añadido la propiedad `session` como *true* que nos activará el acceso a sesiones en este controlador. Al indicar la ruta *‘/’* estamos configurando este beam para que responda cuando la ruta coincida con *...dom.com/example/*, es decir, responde al path base de su pilar.
+En el beam hemos especificado el `path` *'/'* y los métodos *GET* o *POST* indistintamente, también hemos añadido la propiedad `session` como *true* que nos activará el acceso a sesiones en este controlador. Al indicar la ruta *'/'* estamos configurando este beam para que responda cuando la ruta coincida con *...dom.com/example/*, es decir, responde al path base de su pilar.
 Debemos pensar en los pilares como conjuntos de subrutas que dan respuesta a una misma funcionalidad o área concreta de nuestro desarrollo, diferentes pilares o beams pueden coincidir en las rutas, por ejemplo si tenemos dos grupos funcionales que responden en el directorio principal.
 
 Llegamos al manejador de nuestro beam, esta vez utilizamos algunas instrucciones más, en el ejemplo mostramos un saludo con un contador que nos muestra el número de veces que hemos cargado la pagina gracias a la sesion, en la primera línea comprobamos si nos llega el parámetro *reset* para poner el contador a *0* mediante */example/?reset=1*. `gw.params` nos permite acceder a los parámetros que nos han llegado tanto por *GET* como por *POST*. Si queremos acceder sólo a los parámetros *GET* podemos utilizar `gw.query`. Por otro lado `gw.session` nos da acceso a la sesión de usuario, consiste en un objeto donde podremos guardar cualquier valor como propiedad y lo mantendremos entre diferentes peticiones del mismo cliente. La sesiones se gestionan gracias a la conexión a MongoDB de App en la que se creara la tabla *sessions* de forma automática.
@@ -153,19 +153,19 @@ Usando el ejemplo anterior utilizaremos los siguientes nombres, por ejemplo:
 
     app
       .add(new Pillar({
-        id: ‘example’
-        path: ‘/example’
+        id: 'example'
+        path: '/example'
       })
         .add(new Beam({
-          id: ‘main’
-          path: ‘/’,
-          method: ‘(get | post)’
+          id: 'main'
+          path: '/',
+          method: '(get | post)'
           session: true,
         },function(gw){
           if(gw.params.reset){gw.session.counter=0;}
           gw.session.counter = gw.session.counter || 0;
           gw.session.counter++;
-          gw.send(‘hello world... ’+gw.session.counter+’ times!’);
+          gw.send('hello world... '+gw.session.counter+' times!');
         }))
       );
 
