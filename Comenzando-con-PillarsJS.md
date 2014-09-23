@@ -358,8 +358,20 @@ app.js
           gw.send("<pre>"+util.inspect(app.routes,{depth:4})+"</pre>"); // util inspect da formato a un objeto JS para poder mostrarlo como String.
         }))
         .add(new Beam({id: 'gangway',path: '/request'},function(gw){
-          // Mostramos el objeto gw de la solicitud.
-          gw.send("<pre>"+util.inspect(gw,{depth:4})+"</pre>");
+          // Mostramos algunas de las propiedades de gw vistas anteriormente:
+          gw.send("<pre>"+util.inspect({
+            cookie:gw.cookie,
+            ua:gw.ua,
+            ip:gw.ip,
+            host:gw.host,
+            method:gw.method,
+            path:gw.path,
+            query:gw.query,
+            params:gw.params,
+            files:gw.files,
+            session:gw.session,
+            referer:gw.referer
+          },{depth:4})+"</pre>");
         }))
         .add(new Beam({id: 'console.log',path: '/console/log/:varName'},function(gw){
           // Podremos capturar cualquier ruta con el formato "/console/log/xxx" y recibir como parametro 'xxx' utilizando el prefijo ':'.
