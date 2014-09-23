@@ -363,6 +363,7 @@ Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola
       )
 
 ***
+example.jade
 
     doctype html
     html(lang=gw.language)
