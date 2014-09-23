@@ -184,8 +184,7 @@ Mientras que App, Pillar y Beam están destinados a la organización de la aplic
 
 ### Algunas de las propiedades de Gangway:
 
-.app : Nos devuelve la App que ha atendido esta petición HTTP. Muy útil si un beam esta siendo usado indistintamente por dos Apps.
-
+ - **`.app`**: Nos devuelve la App que ha atendido esta petición HTTP. Muy útil si un beam esta siendo usado indistintamente por dos Apps.
  - **`.cookie`**: Devuelve un objeto con el contenido de la *cookie*, si existiese.
  - **`.ua`**: Un objeto con información sobre el agente de usuario, `.mobile` nos indica (*booleano*) si el cliente es un dispositivo móvil y
    el resto de propiedades nos aporta información sobre el sistema
