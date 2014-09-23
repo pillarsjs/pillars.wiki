@@ -255,6 +255,9 @@ Puedes encontrar el resto de métodos y descripciones más detalladas en la refe
 
 Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola aplicación, puedes encontrar el código del template que usamos al final del ejemplo:
 
+***
+app.js
+
     var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
     var pillars = require('pillars').global().configure({
       uploadsDirectory : './uploads',
