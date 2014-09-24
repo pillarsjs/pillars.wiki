@@ -12,6 +12,7 @@ En el directorio de trabajo elegido crearemos un nuevo directorio para nuestro p
 
 Nuestro *package.json* puede funcionar con una información mínima para empezar, es suficiente con indicar que utilizaremos Pillars en la lista de dependencias y listo.
 
+```javascript
     {
       "dependencies": {
         "pillars": "*"
@@ -26,6 +27,7 @@ Ahora utilizaremos *npm* para cargar nuestras dependencias utilizando el comando
 
 Ya podemos empezar a utilizar Pillars, en nuestro archivo app.js comenzaremos por cargar el módulo de Pillars y configurarlo mínimamente:
 
+```javascript
     var pillars = require('pillars').global().configure({
       htmlErrors : true
     });
@@ -42,6 +44,7 @@ Con `.global()` hacemos que pillars declare como globales las clases y librería
 
 A continuación crearemos nuestra primera aplicación Pillars, una aplicación consiste en un servicio HTTP en un puerto y host específicos a la que podremos asociar una base de datos MongoDB principal y añadir las rutas que sean necesarias, también podremos definir los idiomas con los que trabajaremos.
 
+```javascript
     var app = new App();
     app.languages = ['es','en'];
     app.database ='pillarsExampleDb';
@@ -50,6 +53,7 @@ A continuación crearemos nuestra primera aplicación Pillars, una aplicación c
 Mediante la propiedad `.languages` podremos definir un array de lenguajes, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
 Utilizando la propiedad `.database` podemos definir la conexión a la base de datos MongoDB de nuestra aplicación, existiendo un método abreviado y otro completo, de forma abreviada podemos indicar solo el nombre de la base de datos y el sistema asumirá que el puerto y host son *localhost:27017*, que es el caso más común en entornos locales, mediante el método completo podremos especificar todos los parametros de conexión mediante un objeto con las propiedades:
 
+```javascript
     {
       name: Nombre de la base de datos,
       host: Nombre del host,
@@ -60,6 +64,7 @@ Utilizando la propiedad `.database` podemos definir la conexión a la base de da
 
 Finalmente con el método `.start()` pondremos en funcionamiento nuestra nueva aplicación que por defecto servirá en el puerto *3000* bajo cualquier nombre de host. Podremos especificar estos valores al utilizar `.start()` de la siguiente forma:
 
+```javascript
     app.start(8080); // solo indicando el puerto.
     app.start(8080,'www.example.com'); // o ambos valores.
 
@@ -77,6 +82,7 @@ Las propiedades `.languages` y `.database` son propiedades dinámicas que dispar
 
 Una vez configurado nuestro entorno Pillars y creada una primera App donde trabajar podemos comenzar a añadir rutas y controladores.
 
+```javascript
     var firstPillar = new Pillar();
     var firstBeam = newBeam(function(gw){gw.send('hello world!');});
     firstPillar.add(firstBeam);
@@ -84,6 +90,7 @@ Una vez configurado nuestro entorno Pillars y creada una primera App donde traba
 
 O lo que es lo mismo, de forma más abreviada:
 
+```javascript
     app.add(new Pillar().add(new Beam(function(gw){
       gw.send('hello world!');
     })))
@@ -122,6 +129,7 @@ Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso
 
 Vamos a crear una app algo más compleja configurando nuestro Pillar y Beam de forma más detallada:
 
+```javascript
     app
       .add(new Pillar({
         path: '/example'
@@ -151,6 +159,7 @@ Ahora vamos a comprobar en que consiste que las aplicaciones pillars tengan un r
 
 Usando el ejemplo anterior utilizaremos los siguientes nombres, por ejemplo:
 
+```javascript
     app
       .add(new Pillar({
         id: 'example'
@@ -257,7 +266,7 @@ Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola
 
 ***
 app.js
-
+```javascript
     var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
     var pillars = require('pillars').global().configure({
       uploadsDirectory : './uploads',
@@ -383,7 +392,7 @@ app.js
 
 ***
 example.jade
-
+```javascript
     doctype html
     html(lang=gw.language)
       // Por defecto se añade a locals el objeto 'gw' actual, la libreria 'util' y la función 't12n' con el idioma actual.
