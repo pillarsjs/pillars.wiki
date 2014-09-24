@@ -12,12 +12,12 @@ En el directorio de trabajo elegido crearemos un nuevo directorio para nuestro p
 
 Nuestro *package.json* puede funcionar con una información mínima para empezar, es suficiente con indicar que utilizaremos Pillars en la lista de dependencias y listo.
 
-```javascript
-    {
-      "dependencies": {
-        "pillars": "*"
-      }
-    }
+```JSON
+{
+  "dependencies": {
+    "pillars": "*"
+  }
+}
 ```
 
 > Puedes encontrar más información sobre cómo funciona este archivo en
@@ -29,9 +29,9 @@ Ahora utilizaremos *npm* para cargar nuestras dependencias utilizando el comando
 Ya podemos empezar a utilizar Pillars, en nuestro archivo app.js comenzaremos por cargar el módulo de Pillars y configurarlo mínimamente:
 
 ```javascript
-    var pillars = require('pillars').global().configure({
-      htmlErrors : true
-    });
+var pillars = require('pillars').global().configure({
+  htmlErrors : true
+});
 ```
 
 Con `.global()` hacemos que pillars declare como globales las clases y librerías más importantes del framework y mediante `.configure()` podemos configurar las siguientes variables de entorno:
@@ -47,30 +47,30 @@ Con `.global()` hacemos que pillars declare como globales las clases y librería
 A continuación crearemos nuestra primera aplicación Pillars, una aplicación consiste en un servicio HTTP en un puerto y host específicos a la que podremos asociar una base de datos MongoDB principal y añadir las rutas que sean necesarias, también podremos definir los idiomas con los que trabajaremos.
 
 ```javascript
-    var app = new App();
-    app.languages = ['es','en'];
-    app.database ='pillarsExampleDb';
-    app.start();
+var app = new App();
+app.languages = ['es','en'];
+app.database ='pillarsExampleDb';
+app.start();
 ```
 
 Mediante la propiedad `.languages` podremos definir un array de lenguajes, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
 Utilizando la propiedad `.database` podemos definir la conexión a la base de datos MongoDB de nuestra aplicación, existiendo un método abreviado y otro completo, de forma abreviada podemos indicar solo el nombre de la base de datos y el sistema asumirá que el puerto y host son *localhost:27017*, que es el caso más común en entornos locales, mediante el método completo podremos especificar todos los parametros de conexión mediante un objeto con las propiedades:
 
 ```javascript
-    {
-      name: Nombre de la base de datos,
-      host: Nombre del host,
-      port: Puerto de conexión,
-      user: Usuario,
-      pass: Clave
-    }
+{
+  name: Nombre de la base de datos,
+  host: Nombre del host,
+  port: Puerto de conexión,
+  user: Usuario,
+  pass: Clave
+}
 ```
 
 Finalmente con el método `.start()` pondremos en funcionamiento nuestra nueva aplicación que por defecto servirá en el puerto *3000* bajo cualquier nombre de host. Podremos especificar estos valores al utilizar `.start()` de la siguiente forma:
 
 ```javascript
-    app.start(8080); // solo indicando el puerto.
-    app.start(8080,'www.example.com'); // o ambos valores.
+app.start(8080); // solo indicando el puerto.
+app.start(8080,'www.example.com'); // o ambos valores.
 ```
 
 La clase App tiene tambien un metodo `.stop(callback?)` que nos permitirá detener el servicio y opcionalmente realizar cualquier acción una vez detenido. Llamar a `.start()` en una aplicación ya arrancada equivale a realizar un `.stop()` y volver a iniciar el servicio con los nuevos valores indicados en el comando.
@@ -88,18 +88,21 @@ Las propiedades `.languages` y `.database` son propiedades dinámicas que dispar
 Una vez configurado nuestro entorno Pillars y creada una primera App donde trabajar podemos comenzar a añadir rutas y controladores.
 
 ```javascript
-    var firstPillar = new Pillar();
-    var firstBeam = newBeam(function(gw){gw.send('hello world!');});
-    firstPillar.add(firstBeam);
-    app.add(firstPillar);
+var firstPillar = new Pillar();
+var firstBeam = newBeam(function(gw){gw.send('hello world!');});
+firstPillar.add(firstBeam);
+app.add(firstPillar);
 ```
 
-O lo que es lo mismo, de forma más abreviada:
+O lo que es lo mismo, de forma encadenada:
 
 ```javascript
-    app.add(new Pillar().add(new Beam(function(gw){
+app
+  .add(new Pillar()
+    .add(new Beam(function(gw){
       gw.send('hello world!');
-    })))
+    }))
+  )
 ```
 
 Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso a paso:
@@ -137,21 +140,16 @@ Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso
 Vamos a crear una app algo más compleja configurando nuestro Pillar y Beam de forma más detallada:
 
 ```javascript
-    app
-      .add(new Pillar({
-        path: '/example'
-      })
-        .add(new Beam({
-          path: '/',
-          method: '(get | post)'
-          session: true,
-        },function(gw){
-          if(gw.params.reset){gw.session.counter=0;}
-          gw.session.counter = gw.session.counter || 0;
-          gw.session.counter++;
-          gw.send('hello world... '+gw.session.counter+' times!');
-        }))
-        )
+app
+  .add(new Pillar({path: '/example'})
+    .add(new Beam({path: '/',method: '(get | post)'session: true,
+    },function(gw){
+      if(gw.params.reset){gw.session.counter=0;}
+      gw.session.counter = gw.session.counter || 0;
+      gw.session.counter++;
+      gw.send('hello world... '+gw.session.counter+' times!');
+    }))
+  )
 ```
 
 Ahora hemos pasado parámetros de configuración, por ejemplo hemos utilizado la propiedad `path` del pilar para que responda a las rutas bajo *'...dom.com/example',* esto provocará que nuestro enrutador no pruebe ninguno de los beams que están situados en este pilar cuando el comienzo de la ruta no coincida con la que hemos especificado, permitiendo que las rutas se resuelvan mucho más rápido y de manera organizada, esto lo llamamos **router en dos pasos**.
@@ -168,23 +166,16 @@ Ahora vamos a comprobar en que consiste que las aplicaciones pillars tengan un r
 Usando el ejemplo anterior utilizaremos los siguientes nombres, por ejemplo:
 
 ```javascript
-    app
-      .add(new Pillar({
-        id: 'example'
-        path: '/example'
-      })
-        .add(new Beam({
-          id: 'main'
-          path: '/',
-          method: '(get | post)'
-          session: true,
-        },function(gw){
-          if(gw.params.reset){gw.session.counter=0;}
-          gw.session.counter = gw.session.counter || 0;
-          gw.session.counter++;
-          gw.send('hello world... '+gw.session.counter+' times!');
-        }))
-      );
+app
+  .add(new Pillar({id: 'example'path: '/example'})
+    .add(new Beam({id: 'main'path: '/',method: '(get | post)'session: true,
+    },function(gw){
+      if(gw.params.reset){gw.session.counter=0;}
+      gw.session.counter = gw.session.counter || 0;
+      gw.session.counter++;
+      gw.send('hello world... '+gw.session.counter+' times!');
+    }))
+  );
 ```
 
 La propiedad `.id` nos permite identificar/nombrar los componentes de nuestra estructura. Conocemos el método `.add(Pillar)` de la clase App que nos sirve para añadir pilares pero también tenemos disponible el método `.remove(id)` para eliminar pilares, `.get(id)` para acceder a un pilar y la propiedad `.pillars` que nos devuelve un array ordenado con los pilares añadidos a la aplicación. Igualmente la clase Pillar tiene, aparte del método `.add(Beam)`, los métodos `.remove(id)`, `.get(id)` y la propiedad `.beams` que nos devuelve un array ordenado con los beams que contiene el pilar.
@@ -276,146 +267,146 @@ Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola
 ***
 app.js
 ```javascript
-    var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
-    var pillars = require('pillars').global().configure({
-      uploadsDirectory : './uploads',
-      tempDirectory : './temp'
-    });
+var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
+var pillars = require('pillars').global().configure({
+  uploadsDirectory : './uploads',
+  tempDirectory : './temp'
+});
 
-    var app = new App();
-    app.languages = ['es','en'];
-    app.database = 'primera';
-    app.start();
-    app
-      .add(new Pillar({id: 'examples',path: '/'})
-        .add(new Beam({id: 'file',path: '/source'},function(gw){
-          // Envimaos el archivo app.js de la aplicación al cliente.
-          gw.file('./app.js','Mi primera aplicación Pillars.js');
-        }))
-        .add(new Beam({id: 'redirection',path: '/redirect'},function(gw){
-          gw.redirect('http://www.google.es');
-        }))
-        .add(new Beam({id: 'json-content',path: '/json'},function(gw){
-          // Enviamos una respuesta aplication/json, para verla correctamente comprueba que tu navegador es capaz de interpretar este tipo de contenido.
-          gw.send({a:'A',b:'B',c:'C'});
-        }))
-        .add(new Beam({id: 'cache-control',path: '/cache'},function(gw){
-          // Comprobamos el funcionamiento de cacheck, creamos una fecha antigua:
-          var lastmod = new Date(0);
-          if(!gw.cacheck(lastmod)){
-            gw.send('Este contenido no ha sido modificado desde '+lastmod.toUTCString());
-          }
-          // No es necesario contemplar el 'else' ya que cacheck emitira un '304' automaticamente si es necesario.
-          // Puedes comprobar en la consola la respuesta '304' y probar sucesivamente escribiendo cualquier parametro query.
-        }))
-        .add(new Beam({id: 'template',path: '/mypage'},function(gw){
-          // Comprobamos el funcionamiento de render con el template de ejemplo.
-          // El template espera las variables {title,h1 y contents}
-          gw.render('./example.jade',{
-            title: 'Mi primer template en Pillars',
-            h1: 'Ejemplo de template básico',
-            contents: '<strong>Hola mundo!</strong>'
-          })
-        }))
-        .add(new Beam({id: 'custom-error',path: '/error/:error'},function(gw){
-          // Utilizaremos los parametros en la ruta para probar cualquier codigo de error, los más comunes tienen una traducción predeterminada.
-          if(['400','403','404','406','408','413','500'].indexOf(gw.params.error)>=0){
-            gw.error(parseInt(gw.params.error),new Error('Probando página de error de forma manual.'));
-          } else {
-            gw.error(404,new Error('El codigo de error no está en la lista.'));
-          }
-        }))
-        .add(new Beam({id: 'timeout',path: '/wait'},function(gw){
-          // Si no respondemos a la solicitud se devolvera un '408', tiempo de la solicitud agotado.
-          // El tiempo de espera puede configurarse mediante pillars.configure({timeout:milisegundos});
-        }))
-        .add(new Beam({id: 'auto-handled-erros',path: '/hups'},function(gw){
-          // Si se genera algun error no manejado en el código de nuestro Beam se emitira un Error500 con el trazado del error y se cerrara la conexión.
-          var c = a + b; // Cometemos un error intencionado.
-          // Los errores 500 son tambien trazados por consola.
-        }))
-        .add(new Beam({id: 'authenticate',path: '/secret'},function(gw){
-          // Este contenido solo sera visible bajo autenticación.
-          // comprobamos si exite autenticación y es correcta, en caso contrario utilizamos .authenticate(msg):
-          if(gw.auth && gw.auth.user=='admin' && gw.auth.pass=='1234'){
-            gw.render('./example.jade',{
-              title: 'El sentido de la vida, el universo y todo lo demás',
-              h1: 'El sentido de la vida, el universo y todo lo demás',
-              contents: '<h2>42</h2><blockquote><p>The Hitchhiker´s Guide to the Galaxy</p></blockquote>'
-            })
-          } else {
-            gw.authenticate('Es necesario usuario y clave para ver este contenido');
-          }
-        }))
-        .add(new Beam({id: 'maintenance',path: '/cerrado'},function(gw){
-          // Esto servira de página "En mantenimiento".
-          gw.send("closed for maintenance");
-        }))
-        .add(new Beam({id: 'maintenance-close',path: '/cerrar'},function(gw){
-          // Moveremos la pagina de mantenimiento a una proridad mayor y configuraremos su ruta para que capture cualquier ruta posible.
-          // Con esto mantendremos el sitio inaccesible.
-          var maintenance = app.get('examples').get('maintenance');
-          maintenance.path = '/*:path';
-          maintenance.priority = 2;
-          gw.send("closed!");
-          // Mediante este ejemplo podemos comprobar como el router aplica cualquier cambio en las rutas de forma automatica.
-          // Tambien comprobamos como modificar nuestro entorno de trabajo en tiempo de ejecución.
-        }))
-        .add(new Beam({id: 'maintenance-open',path: '/abrir',priority:1},function(gw){
-          // Esta ruta prevalecera al 'maintenance', permitiendonos volver a 'abrir' el sitio.
-          var maintenance = app.get('examples').get('maintenance');
-          maintenance.path = '/cerrado';
-          maintenance.priority = 1000;
-          gw.send("open!");
-        }))
-      )
-      // Creamos un nuevo Pillar con funciones adicionales, un home con nuestro codigo fuente y una utilidad para trazar variables globales.
-      .add(new Pillar({id: 'tools',path: '/',priority:1})
-        .add(new Beam({id: 'status',path: '/'},function(gw){
-          // Mostramos la información de estado actual de nuestra app.
-          gw.send("<pre>"+util.inspect(app.routes,{depth:4})+"</pre>"); // util inspect da formato a un objeto JS para poder mostrarlo como String.
-        }))
-        .add(new Beam({id: 'gangway',path: '/request'},function(gw){
-          // Mostramos algunas de las propiedades de gw vistas anteriormente:
-          gw.send("<pre>"+util.inspect({
-            cookie:gw.cookie,
-            ua:gw.ua,
-            ip:gw.ip,
-            host:gw.host,
-            method:gw.method,
-            path:gw.path,
-            query:gw.query,
-            params:gw.params,
-            files:gw.files,
-            session:gw.session,
-            referer:gw.referer
-          },{depth:4})+"</pre>");
-        }))
-        .add(new Beam({id: 'console.log',path: '/console/log/:varName'},function(gw){
-          // Podremos capturar cualquier ruta con el formato "/console/log/xxx" y recibir como parametro 'xxx' utilizando el prefijo ':'.
-          // Tambien podemos usar el prefijo '*:' para capturar cualquier sucesión de directorios en vez de uno solo.
-          // En este caso permitimos elegir una variable global para mostrar:
-          gw.send("<pre>"+util.inspect(global[gw.params.varName],{depth:4})+"</pre>");
-        }))
-      )
+var app = new App();
+app.languages = ['es','en'];
+app.database = 'primera';
+app.start();
+app
+  .add(new Pillar({id: 'examples',path: '/'})
+    .add(new Beam({id: 'file',path: '/source'},function(gw){
+      // Envimaos el archivo app.js de la aplicación al cliente.
+      gw.file('./app.js','Mi primera aplicación Pillars.js');
+    }))
+    .add(new Beam({id: 'redirection',path: '/redirect'},function(gw){
+      gw.redirect('http://www.google.es');
+    }))
+    .add(new Beam({id: 'json-content',path: '/json'},function(gw){
+      // Enviamos una respuesta aplication/json, para verla correctamente comprueba que tu navegador es capaz de interpretar este tipo de contenido.
+      gw.send({a:'A',b:'B',c:'C'});
+    }))
+    .add(new Beam({id: 'cache-control',path: '/cache'},function(gw){
+      // Comprobamos el funcionamiento de cacheck, creamos una fecha antigua:
+      var lastmod = new Date(0);
+      if(!gw.cacheck(lastmod)){
+        gw.send('Este contenido no ha sido modificado desde '+lastmod.toUTCString());
+      }
+      // No es necesario contemplar el 'else' ya que cacheck emitira un '304' automaticamente si es necesario.
+      // Puedes comprobar en la consola la respuesta '304' y probar sucesivamente escribiendo cualquier parametro query.
+    }))
+    .add(new Beam({id: 'template',path: '/mypage'},function(gw){
+      // Comprobamos el funcionamiento de render con el template de ejemplo.
+      // El template espera las variables {title,h1 y contents}
+      gw.render('./example.jade',{
+        title: 'Mi primer template en Pillars',
+        h1: 'Ejemplo de template básico',
+        contents: '<strong>Hola mundo!</strong>'
+      })
+    }))
+    .add(new Beam({id: 'custom-error',path: '/error/:error'},function(gw){
+      // Utilizaremos los parametros en la ruta para probar cualquier codigo de error, los más comunes tienen una traducción predeterminada.
+      if(['400','403','404','406','408','413','500'].indexOf(gw.params.error)>=0){
+        gw.error(parseInt(gw.params.error),new Error('Probando página de error de forma manual.'));
+      } else {
+        gw.error(404,new Error('El codigo de error no está en la lista.'));
+      }
+    }))
+    .add(new Beam({id: 'timeout',path: '/wait'},function(gw){
+      // Si no respondemos a la solicitud se devolvera un '408', tiempo de la solicitud agotado.
+      // El tiempo de espera puede configurarse mediante pillars.configure({timeout:milisegundos});
+    }))
+    .add(new Beam({id: 'auto-handled-erros',path: '/hups'},function(gw){
+      // Si se genera algun error no manejado en el código de nuestro Beam se emitira un Error500 con el trazado del error y se cerrara la conexión.
+      var c = a + b; // Cometemos un error intencionado.
+      // Los errores 500 son tambien trazados por consola.
+    }))
+    .add(new Beam({id: 'authenticate',path: '/secret'},function(gw){
+      // Este contenido solo sera visible bajo autenticación.
+      // comprobamos si exite autenticación y es correcta, en caso contrario utilizamos .authenticate(msg):
+      if(gw.auth && gw.auth.user=='admin' && gw.auth.pass=='1234'){
+        gw.render('./example.jade',{
+          title: 'El sentido de la vida, el universo y todo lo demás',
+          h1: 'El sentido de la vida, el universo y todo lo demás',
+          contents: '<h2>42</h2><blockquote><p>The Hitchhiker´s Guide to the Galaxy</p></blockquote>'
+        })
+      } else {
+        gw.authenticate('Es necesario usuario y clave para ver este contenido');
+      }
+    }))
+    .add(new Beam({id: 'maintenance',path: '/cerrado'},function(gw){
+      // Esto servira de página "En mantenimiento".
+      gw.send("closed for maintenance");
+    }))
+    .add(new Beam({id: 'maintenance-close',path: '/cerrar'},function(gw){
+      // Moveremos la pagina de mantenimiento a una proridad mayor y configuraremos su ruta para que capture cualquier ruta posible.
+      // Con esto mantendremos el sitio inaccesible.
+      var maintenance = app.get('examples').get('maintenance');
+      maintenance.path = '/*:path';
+      maintenance.priority = 2;
+      gw.send("closed!");
+      // Mediante este ejemplo podemos comprobar como el router aplica cualquier cambio en las rutas de forma automatica.
+      // Tambien comprobamos como modificar nuestro entorno de trabajo en tiempo de ejecución.
+    }))
+    .add(new Beam({id: 'maintenance-open',path: '/abrir',priority:1},function(gw){
+      // Esta ruta prevalecera al 'maintenance', permitiendonos volver a 'abrir' el sitio.
+      var maintenance = app.get('examples').get('maintenance');
+      maintenance.path = '/cerrado';
+      maintenance.priority = 1000;
+      gw.send("open!");
+    }))
+  )
+  // Creamos un nuevo Pillar con funciones adicionales, un home con nuestro codigo fuente y una utilidad para trazar variables globales.
+  .add(new Pillar({id: 'tools',path: '/',priority:1})
+    .add(new Beam({id: 'status',path: '/'},function(gw){
+      // Mostramos la información de estado actual de nuestra app.
+      gw.send("<pre>"+util.inspect(app.routes,{depth:4})+"</pre>"); // util inspect da formato a un objeto JS para poder mostrarlo como String.
+    }))
+    .add(new Beam({id: 'gangway',path: '/request'},function(gw){
+      // Mostramos algunas de las propiedades de gw vistas anteriormente:
+      gw.send("<pre>"+util.inspect({
+        cookie:gw.cookie,
+        ua:gw.ua,
+        ip:gw.ip,
+        host:gw.host,
+        method:gw.method,
+        path:gw.path,
+        query:gw.query,
+        params:gw.params,
+        files:gw.files,
+        session:gw.session,
+        referer:gw.referer
+      },{depth:4})+"</pre>");
+    }))
+    .add(new Beam({id: 'console.log',path: '/console/log/:varName'},function(gw){
+      // Podremos capturar cualquier ruta con el formato "/console/log/xxx" y recibir como parametro 'xxx' utilizando el prefijo ':'.
+      // Tambien podemos usar el prefijo '*:' para capturar cualquier sucesión de directorios en vez de uno solo.
+      // En este caso permitimos elegir una variable global para mostrar:
+      gw.send("<pre>"+util.inspect(global[gw.params.varName],{depth:4})+"</pre>");
+    }))
+  )
 ```
 
 ***
 example.jade
-```javascript
-    doctype html
-    html(lang=gw.language)
-      // Por defecto se añade a locals el objeto 'gw' actual, la libreria 'util' y la función 't12n' con el idioma actual.
-      head
-        title=title
-        meta(charset="utf-8")
-        meta(http-equiv='X-UA-Compatible', content='IE=edge')
-        meta(name="viewport", content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no")
-        link(rel='stylesheet', href='//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css')
+```Jade
+doctype html
+html(lang=gw.language)
+  // Por defecto se añade a locals el objeto 'gw' actual, la libreria 'util' y la función 't12n' con el idioma actual.
+  head
+    title=title
+    meta(charset="utf-8")
+    meta(http-equiv='X-UA-Compatible', content='IE=edge')
+    meta(name="viewport", content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no")
+    link(rel='stylesheet', href='//netdna.bootstrapcdn.com/bootstrap/3.1.1/css/bootstrap.min.css')
 
-      body
-        .container
-          header#header
-            h1=h1
-          #page!=contents
+  body
+    .container
+      header#header
+        h1=h1
+      #page!=contents
 ```
