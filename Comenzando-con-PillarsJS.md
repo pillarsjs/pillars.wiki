@@ -18,6 +18,7 @@ Nuestro *package.json* puede funcionar con una información mínima para empezar
         "pillars": "*"
       }
     }
+```
 
 > Puedes encontrar más información sobre cómo funciona este archivo en
 > el sitio web de
@@ -31,6 +32,7 @@ Ya podemos empezar a utilizar Pillars, en nuestro archivo app.js comenzaremos po
     var pillars = require('pillars').global().configure({
       htmlErrors : true
     });
+```
 
 Con `.global()` hacemos que pillars declare como globales las clases y librerías más importantes del framework y mediante `.configure()` podemos configurar las siguientes variables de entorno:
 
@@ -49,6 +51,7 @@ A continuación crearemos nuestra primera aplicación Pillars, una aplicación c
     app.languages = ['es','en'];
     app.database ='pillarsExampleDb';
     app.start();
+```
 
 Mediante la propiedad `.languages` podremos definir un array de lenguajes, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
 Utilizando la propiedad `.database` podemos definir la conexión a la base de datos MongoDB de nuestra aplicación, existiendo un método abreviado y otro completo, de forma abreviada podemos indicar solo el nombre de la base de datos y el sistema asumirá que el puerto y host son *localhost:27017*, que es el caso más común en entornos locales, mediante el método completo podremos especificar todos los parametros de conexión mediante un objeto con las propiedades:
@@ -61,12 +64,14 @@ Utilizando la propiedad `.database` podemos definir la conexión a la base de da
       user: Usuario,
       pass: Clave
     }
+```
 
 Finalmente con el método `.start()` pondremos en funcionamiento nuestra nueva aplicación que por defecto servirá en el puerto *3000* bajo cualquier nombre de host. Podremos especificar estos valores al utilizar `.start()` de la siguiente forma:
 
 ```javascript
     app.start(8080); // solo indicando el puerto.
     app.start(8080,'www.example.com'); // o ambos valores.
+```
 
 La clase App tiene tambien un metodo `.stop(callback?)` que nos permitirá detener el servicio y opcionalmente realizar cualquier acción una vez detenido. Llamar a `.start()` en una aplicación ya arrancada equivale a realizar un `.stop()` y volver a iniciar el servicio con los nuevos valores indicados en el comando.
 
@@ -87,6 +92,7 @@ Una vez configurado nuestro entorno Pillars y creada una primera App donde traba
     var firstBeam = newBeam(function(gw){gw.send('hello world!');});
     firstPillar.add(firstBeam);
     app.add(firstPillar);
+```
 
 O lo que es lo mismo, de forma más abreviada:
 
@@ -94,6 +100,7 @@ O lo que es lo mismo, de forma más abreviada:
     app.add(new Pillar().add(new Beam(function(gw){
       gw.send('hello world!');
     })))
+```
 
 Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso a paso:
 
@@ -145,6 +152,7 @@ Vamos a crear una app algo más compleja configurando nuestro Pillar y Beam de f
           gw.send('hello world... '+gw.session.counter+' times!');
         }))
         )
+```
 
 Ahora hemos pasado parámetros de configuración, por ejemplo hemos utilizado la propiedad `path` del pilar para que responda a las rutas bajo *'...dom.com/example',* esto provocará que nuestro enrutador no pruebe ninguno de los beams que están situados en este pilar cuando el comienzo de la ruta no coincida con la que hemos especificado, permitiendo que las rutas se resuelvan mucho más rápido y de manera organizada, esto lo llamamos **router en dos pasos**.
 
@@ -177,6 +185,7 @@ Usando el ejemplo anterior utilizaremos los siguientes nombres, por ejemplo:
           gw.send('hello world... '+gw.session.counter+' times!');
         }))
       );
+```
 
 La propiedad `.id` nos permite identificar/nombrar los componentes de nuestra estructura. Conocemos el método `.add(Pillar)` de la clase App que nos sirve para añadir pilares pero también tenemos disponible el método `.remove(id)` para eliminar pilares, `.get(id)` para acceder a un pilar y la propiedad `.pillars` que nos devuelve un array ordenado con los pilares añadidos a la aplicación. Igualmente la clase Pillar tiene, aparte del método `.add(Beam)`, los métodos `.remove(id)`, `.get(id)` y la propiedad `.beams` que nos devuelve un array ordenado con los beams que contiene el pilar.
 
@@ -389,6 +398,7 @@ app.js
           gw.send("<pre>"+util.inspect(global[gw.params.varName],{depth:4})+"</pre>");
         }))
       )
+```
 
 ***
 example.jade
@@ -408,3 +418,4 @@ example.jade
           header#header
             h1=h1
           #page!=contents
+```
