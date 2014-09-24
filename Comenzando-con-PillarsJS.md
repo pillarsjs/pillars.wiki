@@ -142,8 +142,7 @@ Vamos a crear una app algo más compleja configurando nuestro Pillar y Beam de f
 ```javascript
 app
   .add(new Pillar({path: '/example'})
-    .add(new Beam({path: '/',method: '(get | post)'session: true,
-    },function(gw){
+    .add(new Beam({path: '/',method: '(get | post)'session: true},function(gw){
       if(gw.params.reset){gw.session.counter=0;}
       gw.session.counter = gw.session.counter || 0;
       gw.session.counter++;
@@ -168,8 +167,7 @@ Usando el ejemplo anterior utilizaremos los siguientes nombres, por ejemplo:
 ```javascript
 app
   .add(new Pillar({id: 'example'path: '/example'})
-    .add(new Beam({id: 'main'path: '/',method: '(get | post)'session: true,
-    },function(gw){
+    .add(new Beam({id: 'main'path: '/',method: '(get | post)'session: true},function(gw){
       if(gw.params.reset){gw.session.counter=0;}
       gw.session.counter = gw.session.counter || 0;
       gw.session.counter++;
