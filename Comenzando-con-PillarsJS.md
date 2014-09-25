@@ -20,9 +20,7 @@ Nuestro *package.json* puede funcionar con una información mínima para empezar
 }
 ```
 
-> Puedes encontrar más información sobre cómo funciona este archivo en
-> el sitio web de
-> [npmjs](https://www.npmjs.org/doc/files/package.json.html).
+> Puedes encontrar más información sobre cómo funciona este archivo en el sitio web de [npmjs](https://www.npmjs.org/doc/files/package.json.html).
 
 Ahora utilizaremos *npm* para cargar nuestras dependencias utilizando el comando `npm install` en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocaran las dependencias descritas en nuestro archivo package.json.
 
@@ -133,10 +131,7 @@ Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso
    web, es una abstracción que une los objetos **req**+**res** propios de NodeJS
    en un solo concepto de **solicitud**.
 
-> Las aplicaciones Pillars tienen un **router dinámico**, esto nos
-> permite modificar cualquier valor de configuración de un pillar o beam
-> mientras la aplicación esta funcionado, también podremos añadir o
-> retirar pilares y beams en tiempo de ejecución.
+> Las aplicaciones Pillars tienen un **router dinámico**, esto nos permite modificar cualquier valor de configuración de un pillar o beam mientras la aplicación esta funcionado, también podremos añadir o retirar pilares y beams en tiempo de ejecución.
 
 ## Configurando las rutas
 
@@ -160,10 +155,6 @@ En el beam hemos especificado el `path` *'/'* y los métodos *GET* o *POST* indi
 Debemos pensar en los pilares como conjuntos de subrutas que dan respuesta a una misma funcionalidad o área concreta de nuestro desarrollo, diferentes pilares o beams pueden coincidir en las rutas, por ejemplo si tenemos dos grupos funcionales que responden en el directorio principal.
 
 Llegamos al manejador de nuestro beam, esta vez utilizamos algunas instrucciones más, en el ejemplo mostramos un saludo con un contador que nos muestra el número de veces que hemos cargado la pagina gracias a la sesion, en la primera línea comprobamos si nos llega el parámetro *reset* para poner el contador a *0* mediante */example/?reset=1*. `gw.params` nos permite acceder a los parámetros que nos han llegado tanto por *GET* como por *POST*. Si queremos acceder sólo a los parámetros *GET* podemos utilizar `gw.query`. Por otro lado `gw.session` nos da acceso a la sesión de usuario, consiste en un objeto donde podremos guardar cualquier valor como propiedad y lo mantendremos entre diferentes peticiones del mismo cliente. La sesiones se gestionan gracias a la conexión a MongoDB de App en la que se creara la tabla *sessions* de forma automática.
-
-> Tanto Pillar como Beam tienen propiedades adicionales que nos permiten configurarlos, Pillar tiene la propiedad `.host`que nos permite determinar el nombre de uno o varios host que atendera dicho Pillar, podremos tambien configurar su prioridad con `.priority`, modificar su `.id`y `.path`en cualquier momento y añadir/eliminar/localizar Beams mediante `.add()`,`.remove()`,`.get()`.
-> Por su parte Beam tambien permite configurar la prioridad mediante `.priority`, seleccionar uno o varios metodos usando `.method` y podremos configurar ciertos requisitos como habilitar sesiones mediante `.session`, permitir la subida de archivos mediante `.upload`, limitar el tamaño de los archivos subidos mediante `.maxLength` y requerir que el cliente sea un usuario logeado mediante `.account`.
-> Un Beam puede tener uno o más manejadores, en este caso los manejadores funcionarian como *middleware* en el orden que han sido declarados al crear el Beam, pueden ser modificados mediante las propiedades `.middleware` y `.handler`.
 
 ## Organizando nuestro proyecto
 
@@ -189,8 +180,13 @@ Junto con estos métodos también debemos saber que podemos organizar nuestros p
 
 Por último, podemos conocer el estado actual organizativo de nuestra aplicación gracias a la propiedad `.routes` de la clase App, esta nos devolverá un objeto con los pilares activos, sus beams y el estado de sus propiedades, todo esto organizado por prioridad. Gracias a esta propiedad podemos tener panorámicas de nuestra estructura.
 
-> En la referencia de Pillars puedes encontrar todos las propiedades y
-> métodos de App, Pillar, Beam y Gangway de forma más detallada.
+> Tanto Pillar como Beam tienen propiedades adicionales que nos permiten configurarlos, Pillar tiene la propiedad `.host`que nos permite determinar el nombre de uno o varios host que atendera dicho Pillar, podremos tambien configurar su prioridad con `.priority`, modificar su `.id`y `.path`en cualquier momento y añadir/eliminar/localizar Beams mediante `.add()`,`.remove()`,`.get()`.
+
+> Por su parte Beam tambien permite configurar la prioridad mediante `.priority`, seleccionar uno o varios metodos usando `.method` y podremos configurar ciertos requisitos como habilitar sesiones mediante `.session`, permitir la subida de archivos mediante `.upload`, limitar el tamaño de los archivos subidos mediante `.maxLength` y requerir que el cliente sea un usuario logeado mediante `.account`.
+
+> Un Beam puede tener uno o más manejadores, en este caso los manejadores funcionarian como *middleware* en el orden que han sido declarados al crear el Beam, pueden ser modificados mediante las propiedades `.middleware` y `.handler`.
+
+> En la referencia de Pillars puedes encontrar todos las propiedades y métodos de App, Pillar, Beam y Gangway de forma más detallada.
 
 ## Gangway, trabajando con la petición
 
