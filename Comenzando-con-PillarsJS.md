@@ -35,6 +35,7 @@ var pillars = require('pillars').global().configure({
 ```
 
 > Podemos arrancar nuestra aplicación ejecutando el comando `node app.js` en el directorio de nuestro proyecto.
+> Para detener la aplicación utilizaremos la combinación de teclas `ctrl+c`.
 
 Con `.global()` hacemos que pillars declare como globales las clases y librerías más importantes del framework y mediante `.configure()` podemos configurar las siguientes variables de entorno:
 
