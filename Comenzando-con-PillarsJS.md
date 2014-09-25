@@ -25,7 +25,7 @@ Nuestro *package.json* puede funcionar con una información mínima, es suficien
 
 Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocarán las dependencias descritas en nuestro archivo package.json.
 
-Ya podemos empezar a utilizar Pillars, en nuestro archivo app.js comenzaremos por cargar el módulo de Pillars y configurarlo mínimamente:
+Ya podemos empezar a utilizar Pillars, en el archivo app.js escribiremos un ejemplo de "Hola Mundo":
 
 ```javascript
 var pillars = require('pillars').global();
@@ -36,6 +36,7 @@ var app = new pillars.App().start()
       gw.send("Hola Mundo");
     }))
   )
+;
 ```
 
 > Podemos arrancar nuestra aplicación ejecutando el comando `node app.js` en el directorio de nuestro proyecto.
