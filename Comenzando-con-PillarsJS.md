@@ -42,7 +42,9 @@ var app = new pillars.App().start()
 > Podemos arrancar nuestra aplicación ejecutando el comando `node app.js` en el directorio de nuestro proyecto.
 > Para detener la aplicación utilizaremos la combinación de teclas `ctrl+c`.
 
-Con `.global()` hacemos que Pillars declare como globales las clases y librerías más importantes del framework. A continuación veremos cada uno de los elementos que forman Pillars: App, Pillar, Beam y Gangway(gw). 
+Con `.global()` hacemos que Pillars declare como globales las clases y librerías más importantes del framework. 
+
+A continuación veremos cada uno de los elementos que forman Pillars: App, Pillar, Beam y Gangway(gw). 
 
 
 ## Creando una App
