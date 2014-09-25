@@ -13,6 +13,7 @@ Creamos un nuevo directorio para nuestro primer proyecto Pillars y añadimos los
 Nuestro *package.json* puede funcionar con una información mínima, es suficiente con indicar que utilizaremos Pillars en la lista de dependencias:
 
 ```JSON
+// package.json
 {
   "dependencies": {
     "pillars": "*"
@@ -22,7 +23,7 @@ Nuestro *package.json* puede funcionar con una información mínima, es suficien
 
 > Puedes encontrar más información sobre cómo funciona este archivo en el sitio web de [npmjs](https://www.npmjs.org/doc/files/package.json.html).
 
-Ahora utilizaremos *npm* para cargar nuestras dependencias utilizando el comando `npm install` en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocaran las dependencias descritas en nuestro archivo package.json.
+Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocaran las dependencias descritas en nuestro archivo package.json.
 
 Ya podemos empezar a utilizar Pillars, en nuestro archivo app.js comenzaremos por cargar el módulo de Pillars y configurarlo mínimamente:
 
