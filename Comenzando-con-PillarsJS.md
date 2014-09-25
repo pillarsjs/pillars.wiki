@@ -48,7 +48,7 @@ A continuación veremos cada uno de los elementos que forman Pillars: **App**, *
 
 ## Creando una App
 
-A continuación crearemos nuestra primera aplicación Pillars, una aplicación consiste en un servicio HTTP en un puerto y host específicos a la que podremos asociar una base de datos MongoDB principal y añadir las rutas que sean necesarias, también podremos definir los idiomas con los que trabajaremos.
+Una aplicación consiste en un servicio HTTP en un puerto y host específicos, a la que podremos asociar una base de datos MongoDB principal y definir los idiomas con los que trabajaremos.
 
 ```javascript
 var app = new App();
@@ -57,7 +57,7 @@ app.database ='pillarsExampleDb';
 app.start();
 ```
 
-Mediante la propiedad `.languages` podremos definir un array de lenguajes, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
+Mediante la propiedad `.languages` podremos definir un array de idiomas, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
 Utilizando la propiedad `.database` podemos definir la conexión a la base de datos MongoDB de nuestra aplicación, existiendo un método abreviado y otro completo, de forma abreviada podemos indicar solo el nombre de la base de datos y el sistema asumirá que el puerto y host son *localhost:27017*, que es el caso más común en entornos locales, mediante el método completo podremos especificar todos los parametros de conexión mediante un objeto con las propiedades:
 
 ```javascript
