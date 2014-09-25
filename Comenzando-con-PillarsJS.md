@@ -13,7 +13,6 @@ Creamos un nuevo directorio para nuestro primer proyecto Pillars y añadimos los
 Nuestro *package.json* puede funcionar con una información mínima, es suficiente con indicar que utilizaremos Pillars en la lista de dependencias:
 
 ```JSON
-// package.json
 {
   "dependencies": {
     "pillars": "*"
@@ -25,7 +24,7 @@ Nuestro *package.json* puede funcionar con una información mínima, es suficien
 
 Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocarán las dependencias descritas en nuestro archivo package.json.
 
-Ya podemos empezar a utilizar Pillars, en el archivo app.js escribiremos un ejemplo de "Hola Mundo":
+Ya podemos empezar a utilizar Pillars, en el archivo *app.js* escribiremos un ejemplo de *"Hola Mundo"*:
 
 ```javascript
 var pillars = require('pillars').global();
@@ -44,7 +43,7 @@ var app = new pillars.App().start()
 
 Con `.global()` hacemos que Pillars declare como globales las clases y librerías más importantes del framework. 
 
-A continuación veremos cada uno de los elementos que forman Pillars: App, Pillar, Beam y Gangway(gw). 
+A continuación veremos cada uno de los elementos que forman Pillars: **App**, **Pillar**, **Beam** y **Gangway(gw)**. 
 
 
 ## Creando una App
