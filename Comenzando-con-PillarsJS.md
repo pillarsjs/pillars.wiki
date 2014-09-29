@@ -10,7 +10,7 @@ Para empezar a utilizar Pillars necesitas tener instalado **NodeJS**, **NPM** y 
 
 Creamos un nuevo directorio para nuestro primer proyecto Pillars y añadimos los dos archivos básicos para comenzar a trabajar: *package.json* (un descriptor de nuestra aplicación) y *app.js* (el archivo principal de nuestro proyecto).
 
-Nuestro *package.json* puede funcionar con una información mínima, es suficiente con indicar que utilizaremos Pillars en la lista de dependencias:
+El archivo *package.json* puede funcionar con una información mínima. Es suficiente con indicar que utilizaremos Pillars en la lista de dependencias:
 
 ```JSON
 {
@@ -22,7 +22,7 @@ Nuestro *package.json* puede funcionar con una información mínima, es suficien
 
 > Puedes encontrar más información sobre cómo funciona este archivo en el sitio web de [npmjs](https://www.npmjs.org/doc/files/package.json.html).
 
-Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocarán las dependencias descritas en nuestro archivo package.json.
+Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocarán las dependencias descritas en nuestro archivo *package.json*.
 
 Ya podemos empezar a utilizar Pillars, en el archivo *app.js* escribiremos un ejemplo de *"Hola Mundo"*:
 
