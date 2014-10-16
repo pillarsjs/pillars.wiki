@@ -1,14 +1,14 @@
-# Bienvenido a **PillarsJS**, un framework de desarrollo web modular y escalable en NodeJS.
+# Bienvenido a **Pillars.js**, un framework de desarrollo web modular y escalable en NodeJS.
 
-Pillars se encarga de gestionar la capa de **negociación HTTP** y te ofrece un entorno de **enrutado organizado** junto con una completa **preparación de las solicitudes**.
+Pillars.js se encarga de gestionar la capa de **negociación HTTP** y te ofrece un entorno de **enrutado organizado** junto con una completa **preparación de las solicitudes**.
 
 El módulo *Textualization (t12n)* te permitirá trabajar con múltiples idiomas desde el minuto cero y con *Modelator* podrás crear esquemas de datos capaces de generar sus propias APIs y Backends administrativos con Angular.
 
 ## Preparando el entorno
 
-Para empezar a utilizar Pillars necesitas tener instalado **NodeJS**, **NPM** y **MongoDB**, en los siguientes enlaces puedes encontrar como instalar tanto [NodeJS como NPM](http://nodejs.org/) y [MongoDB](https://www.mongodb.org/downloads).
+Para empezar a utilizar Pillars.js necesitas tener instalado **NodeJS**, **NPM** y **MongoDB**, en los siguientes enlaces puedes encontrar como instalar tanto [NodeJS como NPM](http://nodejs.org/) y [MongoDB](https://www.mongodb.org/downloads).
 
-Creamos un nuevo directorio para nuestro primer proyecto Pillars y añadimos los dos archivos básicos para comenzar a trabajar: *package.json* (un descriptor de nuestra aplicación) y *app.js* (el archivo principal de nuestro proyecto).
+Creamos un nuevo directorio para nuestro primer proyecto Pillars.js y añadimos los dos archivos básicos para comenzar a trabajar: *package.json* (un descriptor de nuestra aplicación) y *app.js* (el archivo principal de nuestro proyecto).
 
 El archivo *package.json* puede funcionar con una información mínima. Es suficiente con indicar que utilizaremos Pillars en la lista de dependencias:
 
@@ -24,7 +24,7 @@ El archivo *package.json* puede funcionar con una información mínima. Es sufic
 
 Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocarán las dependencias descritas en nuestro archivo *package.json*.
 
-Ya podemos empezar a utilizar Pillars, en el archivo *app.js* escribiremos un ejemplo de *"Hola Mundo"*:
+Ya podemos empezar a utilizar Pillars.js, en el archivo *app.js* escribiremos un ejemplo de *"Hola Mundo"*:
 
 ```javascript
 var pillars = require('pillars').global();
