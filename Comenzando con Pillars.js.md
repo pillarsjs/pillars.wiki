@@ -1,10 +1,56 @@
 # Bienvenido a **Pillars.js**, un framework de desarrollo web modular y escalable en NodeJS.
 
-Pillars.js se encarga de gestionar la capa de **negociación HTTP** y te ofrece un entorno de **enrutado organizado** junto con una completa **preparación de las solicitudes**.
+Bajo un enfoque sencillo y modular te permitirá introducirte en Node.js con una cuesta de aprendizaje suave, si eres un programador JS avanzado obtendrás un entorno de trabajo organizado y eficaz.
 
-El módulo *Textualization (t12n)* te permitirá trabajar con múltiples idiomas desde el minuto cero y con *Modelator* podrás crear esquemas de datos capaces de generar sus propias APIs y Backends administrativos con Angular.
+## Alcance
 
-## Preparando el entorno
+- **Negociación HTTP**
+  - **Envío de archivos** con *compresión*, *gestión de caché* y rangos automática (compatible con streaming y **recuperación de descargas**).
+  - Rutas parametrizadas y **multi-idioma**.
+  - Gestión de subida de archivos *(integrado con formidable)*.
+  - Parseo completo de encabezados HTTP, con ordenación por prioridad de cabeceras como *accept* y *languages*.
+  - Gestión de solicitudes mediante *Gangway*, envoltura para los objetos *request* y *response* propios de Node.js.
+  - Control automático de errores en manejadores.
+  - Soporte de **sesiones**, login básico y administración de usuarios.
+  - **CORS** administrable por ruta.
+  - **Compresión** de respuesta automática.
+  - Gestión de **cookies**.
+
+- **Controladores y entorno**
+  - **Entorno dinámico** en tiempo de ejecución, te permite modificar tu estructura en pleno funcionamiento.
+  - Controladores anidables por ruta, ofrece una mejor organización de funcionalidades en **árboles de rutas**.
+  - Los **Plugins** permiten extender las posibilidades de los controladores y modificar el funcionamiento del sistema.
+  - Integración en todos los componentes de la clase *EventEmitter*, permitiendo un nivel añadido de control.
+  - Nombrado de controladores, ofrece organización y control sobre el entorno.
+
+- **Base de datos, persistencia**
+  - Integración con **MongoDB**.
+  - Modelado de datos integrado en el sistema *(modelator)*, extensible y enfocado a la creación de APIs.
+  - **Control de credenciales** a nivel de campo basada en llaveros.
+  - Generación automática de **REST-API** basada en modelator con interface *Angular.js* responsive.
+  - El modelado de datos permite añadir manejadores propios por campo, con soporte asíncrono.
+
+- **Internacionalización**
+  - Integración completa de **i18n**.
+  - Traducciones basadas en nodos, sólo identifica el mensaje, no es necesario escribirlo.
+  - Adjunta el contexto a cada mensaje y adapta la traducción a cada caso desde las hojas de traducción.
+  - **Hojas de traducción en JS/JSON**, permite el uso de *cases*, *funciones* y *printf*.
+  - Gestión de idioma de la solicitud automática.
+
+- **Utilidades**
+  - *Renderer*, da **soporte a cualquier motor de plantillas** y gestiona la cache de forma centralizada.
+  - *Logger*, permite crear grupos de log y administrar los almacenes asociados a cada uno.
+  - *Mailer*, envio de mails *(integrado con node-mailer)*
+  - *Cron*, programación de tareas automatizadas *(integrado con node-cron)*
+
+- _**Y además**_
+  - Paneles de control para gestionar tu proyecto.
+  - Genera tus propios paneles administrativos y **CRUD**.
+  - **Documentación y tutoriales** en Español e Inglés.
+  - Licencia **MIT**.
+
+
+## Preparando el entorno (Solo para noveles en Node.js)
 
 Para empezar a utilizar Pillars.js necesitas tener instalado **NodeJS**, **NPM** y **MongoDB**, en los siguientes enlaces puedes encontrar como instalar tanto [NodeJS como NPM](http://nodejs.org/) y [MongoDB](https://www.mongodb.org/downloads).
 
@@ -24,375 +70,358 @@ El archivo *package.json* puede funcionar con una información mínima. Es sufic
 
 Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comando `npm install` por consola en el directorio del proyecto. Esto creará un directorio */node_modules* en el que se colocarán las dependencias descritas en nuestro archivo *package.json*.
 
-Ya podemos empezar a utilizar Pillars.js, en el archivo *app.js* escribiremos un ejemplo de *"Hola Mundo"*:
+Ya podemos empezar a utilizar Pillars.js, en el archivo *app.js* escribiremos un ejemplo básico para comprobar el funcionamiento:
 
 ```javascript
-var pillars = require('pillars').global();
+require('pillars').start();
 
-var app = new pillars.App().start()
-  .add(new Pillar()
-    .add(new Beam(function(gw){
-      gw.send("Hola Mundo");
-    }))
-  )
-;
+addRoute(new Route(function(gw){
+  gw.send("Hola Mundo");
+}));
 ```
 
 > Podemos arrancar nuestra aplicación ejecutando el comando `node app.js` en el directorio de nuestro proyecto.
 > Para detener la aplicación utilizaremos la combinación de teclas `ctrl+c`.
 
-Con `.global()` hacemos que Pillars declare como globales las clases y librerías más importantes del framework. 
+## El framework
 
-A continuación veremos cada uno de los elementos que forman Pillars: **App**, **Pillar**, **Beam** y **Gangway(gw)**. 
+Los conceptos principales en los que se basa Pillars.js son:
+- **ENV**: Punto central de configuración y gestión de nuestro proyecto, permite añadir controladores de ruta (Route) y Plugins entre otras funciones.
+- **Route**: Controlador de ruta, define una ruta y propiedades adicionales para un manejador/controlador. Recibe un objeto Gangway como parámetro y son anidables.
+- **Gangway**: Un objeto con todas las propiedades y métodos relacionados con la gestión de una solicitud.
+- **Plugin**: Permite añadir controladores al entorno general, pueden modificar el funcionamiento de Gangway y Route, y acceder a sus propiedades.
 
+### ENV (Entorno)
 
-## Creando una App
+Mediante la variable global `ENV` administramos el entorno de la aplicación Pillars.js. Es un EventEmitter que sirve de punto central de configuración, podremos acceder a las propiedades y métodos de ENV desde cualquier módulo de nuestra aplicación.
 
-Una aplicación consiste en un servicio HTTP en un puerto y host específicos, a la que podremos asociar una base de datos MongoDB principal y definir los idiomas con los que trabajaremos.
+Para establecer el entorno sólo es necesario realizar la llamada `require('pillars')`, esto dispondrá de forma global acceso a las clases, objetos y funciones necesarias para trabajar con Pillars.js, como `ENV`, `Route`, `Plugin`, `addRoute()`, entre otras.
 
-```javascript
-var app = new App();
-app.languages = ['es','en'];
-app.database ='pillarsExampleDb';
-app.start();
-```
-
-Mediante la propiedad `.languages` podremos definir un array de idiomas, el primero de la lista será el idioma por defecto, es posible definir o modificar este valor en cualquier momento declarando un nuevo array incluso con la aplicación ya arrancada, por defecto los lenguajes están configurados con el valor *['en']*.
-Utilizando la propiedad `.database` podemos definir la conexión a la base de datos MongoDB de nuestra aplicación, existiendo un método abreviado y otro completo, de forma abreviada podemos indicar solo el nombre de la base de datos y el sistema asumirá que el puerto y host son *localhost:27017*, que es el caso más común en entornos locales, mediante el método completo podremos especificar todos los parametros de conexión mediante un objeto con las propiedades:
+Por ejemplo podremos configurar nuestro servicio HTTP por medio de `ENV.server` estableciendo las propiedades `hostname` y `port`, también podremos establecer el tiempo máximo de espera `timeout` o el tamaño máximo de subida de archivos `maxUploadSize`.
 
 ```javascript
-{
-  name: Nombre de la base de datos,
-  host: Nombre del host,
-  port: Puerto de conexión,
-  user: Usuario,
-  pass: Clave
-}
+require('pillars');
+ENV.server = {
+        hostname:'localhost',
+        port: 3030,
+        timeout: 30000
+};
 ```
 
-Finalmente con el método `.start()` pondremos en funcionamiento nuestra nueva aplicación que por defecto servirá en el puerto *3000* bajo cualquier nombre de host. Podremos especificar estos valores al utilizar `.start()` de la siguiente forma:
+También podremos establecer el modo `debug` o los datos de conexión a la base de datos. En este sentido nos ayudará el método `ENV.configure()` para configurar múltiples propiedades en una sola función:
 
 ```javascript
-app.start(8080); // solo indicando el puerto.
-app.start(8080,'www.example.com'); // o ambos valores.
+require('pillars').configure(
+  debug: true, // Por defecto false.
+  server: {
+    hostname:'localhost',
+    port: 3030,
+    timeout: 30000
+  },
+  database: {
+    hostname:'localhost',
+    port: 27017,
+    db: 'PillarsExample'
+  }
+);
 ```
 
-La clase App tiene tambien un metodo `.stop(callback?)` que nos permitirá detener el servicio y opcionalmente realizar cualquier acción una vez detenido. Llamar a `.start()` en una aplicación ya arrancada equivale a realizar un `.stop()` y volver a iniciar el servicio con los nuevos valores indicados en el comando.
+Por defecto Pillars.js no inicia el servico HTTP ni la conexión a base de datos, los métodos `ENV.start([config[,callback]])` y `ENV.stop([callback])` inician y detienen el servicio HTTP, mientras `ENV.connect([config[,callback]])` y `ENV.disconnect([callback])` conectan y desconectan la base de datos.
+Si se establece la propiedad `.server` o `.database` se procede a utilizar dichas configuraciones para iniciar el servicio HTTP o conectar a la base de datos en cada caso de forma automática.
 
-Las propiedades `.languages` y `.database` son propiedades dinámicas que disparan acciones al ser asignadas o leídas, de esta forma al tomar el valor de `.database` obtendremos la conexión ya establecida a la base de datos o *false* si aún no se ha realizado dicha conexión. De la misma forma si tomamos el valor `.languages` de App solo obtendremos una copia del original, modificar la lista de lenguajes solo es posible mediante la asignación de un nuevo array en la propiedad `.languages`.
+Por último tenemos los métodos que nos permiten administrar las rutas y plugins de nuestra aplicación:
 
-> En Pillars encontras en ocasiones propiedades de este tipo, que al ser
-> leídas devuelven un valor distinto del que fue seteado, pero lejos de
-> ser confuso es una técnica que nos ahorra multitud de métodos con
-> nombres confusos y muy parecidos para tareas que giran en torno a una
-> sola propiedad.
+- `addRoute()`: Añade una nueva ruta al sistema. Por medio de `removeRoute()` y `getRoute()` podremos eliminar y modificar respectivamente rutas ya insertadas. La propiedad `ENV.routes` devuelve una lista de las rutas ordenadas por prioridad.
 
-## Rutas y controladores
+- `addPlugin()`: Añade un nuevo plugin al sistema. Por medio de `removePlugin()` y `getPlugin()` podremos eliminar y modificar respectivamente plugins ya insertados. La propiedad `ENV.plugins` devuelve una lista de los plugins ordenados por prioridad.
 
-Una vez configurado nuestro entorno Pillars y creada una primera App donde trabajar podemos comenzar a añadir rutas y controladores.
+
+### Route
+
+Es una clase que te permite asociar un controlador/manejador para una ruta y configuración concretas, un objeto Route consiste en una función manejador y una serie de propiedades que servirán para controlar cuándo y cómo ejecutar dicho manejador, la forma más básica de crear un objeto Route es declarando sólo su manejador, dejando las opciones por defecto:
 
 ```javascript
-var firstPillar = new Pillar();
-var firstBeam = newBeam(function(gw){gw.send('hello world!');});
-firstPillar.add(firstBeam);
-app.add(firstPillar);
+myRoute = new Route(function(gw){
+  gw.send('¡Hola Mundo!');
+});
 ```
 
-O lo que es lo mismo, de forma encadenada:
+Aunque en general necesitaremos configurar nuestro Route de la siguiente forma:
 
 ```javascript
-app
-  .add(new Pillar()
-    .add(new Beam(function(gw){
-      gw.send('hello world!');
-    }))
-  )
+myRoute = new Route({ // Configuración
+  id:'Status',
+  path:'admin/status',
+  method:'get'
+},function(gw){ // Manejador
+  gw.send('¡Hola Mundo!');
+});
 ```
+Route establece por defecto valores para las siguientes propiedades si no son especificadas:
+- .id: Por defecto se genera un identificador único para la ruta en caso de no especificar uno.
+- .path: Por defecto es '/'
+- .method: por defecto es 'GET'
 
-Aquí podemos ver todos los elementos que forman Pillars en funcionamiento. Paso a paso:
-
- - **Pillar**: Un pilar es un **grupo de controladores** (*Beams*, que veremos más
-   adelante), que actúan bajo una misma ruta base, esto nos sirve para
-   organizar nuestra aplicación y poder detener funcionalidades
-   concretas, ampliarlas o moverlas de ruta de forma sencilla. Los
-   pilares se añaden a nuestra aplicación por medio del método `.add()` de
-   la clase App. Los pilares pueden configurarse como veremos en
-   ejemplos más avanzados pero por ahora solo debemos saber que por
-   defecto actúan en el path *'/'* de nuestro dominio por defecto.
- - **Beam**: Un beam consiste en una función **manejador** donde podremos
-   programar la lógica para responder al cliente, la función recibe como
-   primer parámetro un objeto *Gangway*. Los beams atienden por defecto
-   las peticiones *GET* en la ruta *'/'* de su pilar, en nuestro ejemplo
-   veríamos un *'hola mundo!'* al teclear *'localhost:3000/'*. Más adelante,
-   en un ejemplo algo más avanzado, veremos como configurar nuestros
-   beams.
- - **Gangway(*gw*)**: Gangway es la solicitud de cada usuario ya preparada y
-   lista para trabajar con ella, nos llega como primer parámetro al
-   manejador de nuestro beam y, entre otras posibilidades, nos permite
-   enviar una respuesta al cliente mediante el método `.send()`. Gangway
-   tiene multitud de métodos y propiedades esenciales para el desarrollo
-   web, es una abstracción que une los objetos **req**+**res** propios de NodeJS
-   en un solo concepto de **solicitud**.
-
-> Las aplicaciones Pillars tienen un **router dinámico**, esto nos permite modificar cualquier valor de configuración de un pillar o beam mientras la aplicación esta funcionado, también podremos añadir o retirar pilares y beams en tiempo de ejecución.
-
-## Configurando las rutas
-
-Vamos a crear una app algo más compleja configurando nuestro Pillar y Beam de forma más detallada:
+Los objetos Route a su vez pueden tener sub-rutas, de la misma forma que podemos añadir objetos Route al entorno, podemos añadirlos también como 'hijos' de otro objeto Route, estos funcionarán como subrutas, permitiéndonos organizar el árbol de rutas de forma más orgánica y como veremos más adelante nos servirá para trabajar con propiedades por herencia y tener un control organizado sobre grupos de controladores.
 
 ```javascript
-app
-  .add(new Pillar({path: '/example'})
-    .add(new Beam({path: '/',method: '(get | post)'session: true},function(gw){
-      if(gw.params.reset){gw.session.counter=0;}
-      gw.session.counter = gw.session.counter || 0;
-      gw.session.counter++;
-      gw.send('hello world... '+gw.session.counter+' times!');
-    }))
-  )
+new Route({
+  id: 'Administration',
+  path: '/admin'
+},function(gw){
+  gw.send('Admin area');
+})
+  .addRoute(new Route({
+    id: 'Status',
+    path: '/status'
+  },function(gw){
+    gw.send('Admin area: Show status');
+}))
 ```
 
-Ahora hemos pasado parámetros de configuración, por ejemplo hemos utilizado la propiedad `path` del pilar para que responda a las rutas bajo *'...dom.com/example',* esto provocará que nuestro enrutador no pruebe ninguno de los beams que están situados en este pilar cuando el comienzo de la ruta no coincida con la que hemos especificado, permitiendo que las rutas se resuelvan mucho más rápido y de manera organizada, esto lo llamamos **router en dos pasos**.
+El objeto Route con el id 'Status' responderá a la ruta '/admin/status'. Si desactivamos al Route con el id 'Administration', dejarán de estar disponibles todos sus descendientes.
 
-En el beam hemos especificado el `path` *'/'* y los métodos *GET* o *POST* indistintamente, también hemos añadido la propiedad `session` como *true* que nos activará el acceso a sesiones en este controlador. Al indicar la ruta *'/'* estamos configurando este beam para que responda cuando la ruta coincida con *...dom.com/example/*, es decir, responde al path base de su pilar.
-Debemos pensar en los pilares como conjuntos de subrutas que dan respuesta a una misma funcionalidad o área concreta de nuestro desarrollo, diferentes pilares o beams pueden coincidir en las rutas, por ejemplo si tenemos dos grupos funcionales que responden en el directorio principal.
+Para poder establecer un orden en los objetos Route disponemos de la propiedad `.priority` que por defecto es `1000` y nos permite controlar el orden en el que serán comprobados por el Router. También disponemos de la propiedad `.active` que por defecto es `true` y nos permite desactivar un Route junto con su correspondiente descendencia.
 
-Llegamos al manejador de nuestro beam, esta vez utilizamos algunas instrucciones más, en el ejemplo mostramos un saludo con un contador que nos muestra el número de veces que hemos cargado la pagina gracias a la sesion, en la primera línea comprobamos si nos llega el parámetro *reset* para poner el contador a *0* mediante */example/?reset=1*. `gw.params` nos permite acceder a los parámetros que nos han llegado tanto por *GET* como por *POST*. Si queremos acceder sólo a los parámetros *GET* podemos utilizar `gw.query`. Por otro lado `gw.session` nos da acceso a la sesión de usuario, consiste en un objeto donde podremos guardar cualquier valor como propiedad y lo mantendremos entre diferentes peticiones del mismo cliente. La sesiones se gestionan gracias a la conexión a MongoDB de App en la que se creara la tabla *sessions* de forma automática.
+### Gangway (gw)
 
-## Organizando nuestro proyecto
+Es la solicitud HTTP, si ya has trabajado con Node.js estarás acostumbrado a los objetos `request` y `response`. En Pillars.js estos objetos son propiedades de Gangway, un objeto Gangway consiste en la solicitud del cliente completamente parseada y organizada para su uso. Con cada solicitud al servidor HTTP se crea un objeto Gangway que es enviado al manejador correspondiente. Algunas de las propiedades y métodos de Gangway:
 
-Ahora vamos a comprobar en que consiste que las aplicaciones pillars tengan un router dinámico. Para empezar necesitamos nombrar nuestros pilares y beams para poder localizarlos, es algo que deberíamos hacer de forma predeterminada para organizar nuestro código y que nos permitirá visualizar nuestro entorno de una forma más clara, gracias a nombrar la estructura de nuestra aplicación podremos controlar cada uno de sus puntos en tiempo de ejecución.
-
-Usando el ejemplo anterior utilizaremos los siguientes nombres, por ejemplo:
-
-```javascript
-app
-  .add(new Pillar({id: 'example'path: '/example'})
-    .add(new Beam({id: 'main'path: '/',method: '(get | post)'session: true},function(gw){
-      if(gw.params.reset){gw.session.counter=0;}
-      gw.session.counter = gw.session.counter || 0;
-      gw.session.counter++;
-      gw.send('hello world... '+gw.session.counter+' times!');
-    }))
-  );
-```
-
-La propiedad `.id` nos permite identificar/nombrar los componentes de nuestra estructura. Conocemos el método `.add(Pillar)` de la clase App que nos sirve para añadir pilares pero también tenemos disponible el método `.remove(id)` para eliminar pilares, `.get(id)` para acceder a un pilar y la propiedad `.pillars` que nos devuelve un array ordenado con los pilares añadidos a la aplicación. Igualmente la clase Pillar tiene, aparte del método `.add(Beam)`, los métodos `.remove(id)`, `.get(id)` y la propiedad `.beams` que nos devuelve un array ordenado con los beams que contiene el pilar.
-
-Junto con estos métodos también debemos saber que podemos organizar nuestros pilares y beams sin que tenga implicación el orden en el que los añadimos sobre como el router trabaja sobre ellos, esto es posible gracias a la propiedad `.priority` que tienen tanto los pilares como los beams, por defecto `.priority` es *1000*. Cualquier cambio en la organización de nuestra aplicación ya sea la propiedad `.priority`, añadir o eliminar algún beam/pilar o modificar sus propiedades, será reflejado inmediatamente en el funcionamiento del router.
-
-Por último, podemos conocer el estado actual organizativo de nuestra aplicación gracias a la propiedad `.routes` de la clase App, esta nos devolverá un objeto con los pilares activos, sus beams y el estado de sus propiedades, todo esto organizado por prioridad. Gracias a esta propiedad podemos tener panorámicas de nuestra estructura.
-
-> Tanto Pillar como Beam tienen propiedades adicionales que nos permiten configurarlos, Pillar tiene la propiedad `.host`que nos permite determinar el nombre de uno o varios host que atendera dicho Pillar, podremos tambien configurar su prioridad con `.priority`, modificar su `.id`y `.path`en cualquier momento y añadir/eliminar/localizar Beams mediante `.add()`,`.remove()`,`.get()`.
-
-> Por su parte Beam tambien permite configurar la prioridad mediante `.priority`, seleccionar uno o varios metodos usando `.method` y podremos configurar ciertos requisitos como habilitar sesiones mediante `.session`, permitir la subida de archivos mediante `.upload`, limitar el tamaño de los archivos subidos mediante `.maxLength` y requerir que el cliente sea un usuario logeado mediante `.account`.
-
-> Un Beam puede tener uno o más manejadores, en este caso los manejadores funcionarian como *middleware* en el orden que han sido declarados al crear el Beam, pueden ser modificados mediante las propiedades `.middleware` y `.handler`.
-
-> En la referencia de Pillars puedes encontrar todos las propiedades y métodos de App, Pillar, Beam y Gangway de forma más detallada.
-
-## Gangway, trabajando con la petición
-
-Mientras que App, Pillar y Beam están destinados a la organización de la aplicación y el control de router, Gangway nos aporta todo lo necesario para trabajar con cada petición. Estas son las propiedades del objeto gangway *(abreviado normalmente a gw)* que recibimos en los manejadores de cada beam:
-
-### Algunas de las propiedades de Gangway:
-
- - **`.app`**: Nos devuelve la App que ha atendido esta petición HTTP. Muy útil si un beam esta siendo usado indistintamente por dos Apps.
  - **`.cookie`**: Devuelve un objeto con el contenido de la *cookie*, si existiese.
- - **`.ua`**: Un objeto con información sobre el agente de usuario, `.mobile` nos indica (*booleano*) si el cliente es un dispositivo móvil y
-   el resto de propiedades nos aporta información sobre el sistema
-   operativo y el navegador (os,engine,browser).
+ - **`.ua`**: Un objeto con información sobre el agente de usuario, `.mobile` nos indica (*booleano*) si el cliente es un dispositivo móvil y el resto de propiedades nos aporta información sobre el sistema operativo y el navegador (os,engine,browser).
  - **`.ip`**: La dirección IP del cliente.
+ - **`.accepts`**: Cabeceras accept ya resueltas y organizadas por prioridad.
  - **`.host`**: El nombre de host o dirección IP que se ha utilizado al realizar la petición.
  - **`.method`**: El método utilizado por la petición (*GET,POST,PUT,DELETE,HEAD*).
- - **`.path`**: Ruta que se ha solicitado, exclusivamente el valor de la ruta sin la parte *host* ni *query*, este valor puede verse modificado
-   internamente si por alguna razón una ruta es redirigida a otro punto
-   del entorno, para conocer el *path* original tenemos la propiedad
-   **`.originalPath`**.
+ - **`.path`**: Ruta que se ha solicitado, exclusivamente el valor de la ruta sin la parte *host* ni *query*, este valor puede verse modificado internamente si por alguna razón una ruta es redirigida a otro punto del entorno, para conocer el *path* original tenemos la propiedad **`.originalPath`**.
  - **`.query`**: Un objeto con el contenido del *query* de la petición.
- - **`.params`**: Un objeto con todos los parámetros recibidos en la petición, ya sea por *GET* o *POST*. Los valores *POST* prevalecerán sobre
-   los de *GET* en caso de ser idénticos.
- - **`.files`**: Un objeto que contiene únicamente los archivos, si existiesen, que han sido enviados en la petición. En `.params` también
-   podremos encontrar dichos archivos junto con el resto de parámetros
-   que fueron enviados.
+ - **`.params`**: Un objeto con todos los parámetros recibidos en la petición, ya sea por *GET* o *POST*. Los valores *POST* prevalecerán sobre los de *GET* en caso de ser idénticos.
+ - **`.files`**: Un objeto que contiene únicamente los archivos, si existiesen, que han sido enviados en la petición. En `.params` también podremos encontrar dichos archivos junto con el resto de parámetros que fueron enviados.
  - **`.session`**: Un objeto que mantendrá sus propiedades entre distintas peticiones del mismo cliente.
  - **`.referer`**: Si la solicitud se ha realizado por medio de un *link*, este valor nos indica la dirección que nos ha referenciado.
 
 > Puedes encontrar una descripción más amplia y el resto de propiedades
 > en la referencia.
 
-### Algunos de los métodos de Gangway:
+ - **`.setHeader(name, value)`**: Añade un encabezado a la respuesta. `getHeader(name)` y `removeHeader(name)`, nos permite leer un valor de encabezado ya existente o eliminarlo.
+ - **`.send(data)`**: Envía el contenido especificado al cliente y termina la petición, si *data* es un *objeto* se convertirá en *JSON* y la respuesta se enviará como *'aplication/json',* si data es un *string* será enviado como *'text/html'*.
+ - **`.file(path, clientname, download)`**: Envía un archivo al cliente, mediante `clientname` podremos especificar un nombre que será utilizado en el diálogo de guardado y con `download=true` podremos forzar la descarga del mismo. Por defecto el nombre es el que corresponda en la ruta y forzar descarga es *false*. Adicionalmente, el archivo será **comprimido** antes de su envío y quedará guardada su versión comprimida para sucesivas peticiones, este método es compatible con el protocolo de **partes HTTP** por lo que si la descarga es interrumpida podrá continuar en una siguiente solicitud desde el último byte recibido. Este método también tiene *gestión de caché automática*, por lo que si el cliente ya tiene el archivo no volverá a ser enviado y se responderá con un código *304*.
+ - **`.cacheck(lastmod)`**: Nos permite gestionar la caché del cliente, debemos pasar un objeto *Date* indicando la última fecha de modificación del contenido que será enviado, este método responderá con *false* si el cliente no tiene cacheado el contenido y *true* junto con un *304* automáticamente si el cliente ya dispone del contenido. La forma ideal de utilizar este método es como condición en una sentencia *if*, de la forma `if(!cacheck(lastmod)){}`.
+ - **`.authenticate(msg)`**: Envía un mensaje de *autenticación HTTP básica* con el código *401*. Podremos comprobar las credenciales del usuario en la propiedad `.auth` de Gangway, este objeto contendrá el nombre de usuario y contraseña indicados por el cliente en las propiedades `.user` y `.pass`.
+ - **`.redirect(location)`**: Redirige la solicitud a otra dirección mediante un código *301*.
+ - **`.render(template, locals)`**: Definiendo la ruta a un template y la variables de entorno con las que debe trabajar enviaremos al cliente el resultado como HTML, por defecto el motor de plantillas es *JADE* y la gestión de caché de las plantillas es automática. Pillars.js permite añadir nuevos motores de plantillas mediante `renderer.addEngine(ext,compiler)`.
+ - **`.error(code, data)`**: Mediante este método podemos mostrar mensajes de *error* manualmente, nos permite especificar un *status-code (404, 500...)* y un objeto *Error* si fuese necesario, el objeto *Error* no se mostrará al cliente si la variable de entorno `debug` es *false*.
 
- - **`.setHeader(name,value)`**: Nos permite añadir un encabezado a la respuesta. `getHeader(name)` y `removeHeader(name)`, nos permite leer un
-   valor de encabezado ya existente o eliminarlo.
- - **`.send(data)`**: Nos permite enviar el contenido especificado al cliente y terminar la petición, si *data* es un *objeto* se convertirá en
-   *JSON* y la respuesta se enviará como *'aplication/json',* si data es un
-   *string* será enviado como *'text/html'*.
- - **`.file(path,clientname,download)`**: Nos permite enviar un archivo al cliente, podremos especificar un nombre que será utilizado en el
-   diálogo de guardado y podremos forzar la descarga del mismo mediante
-   el tercer parámetro a *true*. Por defecto el nombre es el que corresponda
-   en la ruta y forzar descarga es *false*. Adicionalmente, el archivo
-   sera **comprimido** antes de su envío y quedará guardada su versión
-   comprimida para sucesivas peticiones, este método es compatible con
-   el protocolo de **partes HTTP** por lo que si la descarga es interrumpida
-   podrá continuar en una siguiente solicitud desde el último byte
-   recibido. Este método también tiene *gestión de caché automática*, por
-   lo que si el cliente ya tiene el archivo no volverá a ser enviado y
-   se responderá con un código *304*.
- - **`.cacheck(lastmod)`**: Nos permite gestionar la caché del cliente de forma sencilla, debemos pasar un objeto *Date* indicando la última
-   fecha de modificación del contenido que será enviado, este método
-   responderá con *false* si el cliente no tiene cacheado el contenido y
-   *true* junto con un *304* automáticamente si el cliente ya dispone del
-   contenido. La forma ideal de utilizar este método es como condición
-   en una sentencia *if*, de la forma `if(!cacheck(new Date())){}`.
- - **`.authenticate(msg)`**: Nos permite enviar un mensaje de *autenticación HTTP básica* con el código *401*. Podremos comprobar las
-   credenciales del usuario en la propiedad `.auth` de Gangway, este
-   objeto contendrá el nombre de usuario y contraseña indicados por el
-   cliente en las propiedades `.user` y `.pass`.
- - **`.redirect(location)`**: Nos permite redirigir la solicitud a otra dirección mediante un código *301*.
- - **`.render(template,locals)`**: Definiendo la ruta a un template y la variables de entorno con las que debe trabajar enviaremos al cliente
-   el resultado como HTML, por defecto el motor de plantillas es *JADE* y la gestión de caché de las plantillas es automática.
- - **`.error(code,data)`**: Mediante este método podemos mostrar mensajes de *error* manualmente, nos permite especificar un *status-code*
-   *(404,500...)* y un objeto *Error* si fuese necesario, el objeto *Error* no
-   se mostrará al cliente si la variable de entorno `htmlErrors` es *false*.
+### Plugin
 
-> Debemos tener en cuenta que todos estos métodos tienen su propia
-> gestión de errores, no debemos comprobar, por ejemplo, si un archivo
-> existe antes de utilizar `.file()`, tampoco en caso de que no exista
-> el template en `.render()` y, de forma general, cualquier error no
-> manejado dentro de un Beam sera automaticamente gestionado para
-> mostrar una pagina de `error 500` y los detalles del *Error*
-> correspondiente.
+Es una clase que nos da control sobre las solicitudes a un nivel distinto a Route, los Plugins no funcionan sobre rutas sino que se ejecutan en cadena para cada solicitud. Los Plugins permiten extender el funcionamiento de Pillars.js ampliando sus posibilidades.
 
-Puedes encontrar el resto de métodos y descripciones más detalladas en la referencia.
+> Para más detalles sobre estos elementos visita la referencia de Pillars.js
 
-Veamos un ejemplo en el que repasamos todo lo visto hasta este punto en una sola aplicación, puedes encontrar el código del template que usamos al final del ejemplo:
 
-***
-app.js
+## Una aplicación sencilla
+
+Para crear una aplicación Pillars.js comenzaremos por configurar el entorno, será necesario especificar una configuración de servidor, unos datos de acceso a la base de datos y configuraremos algunas opciones adicionales.
+
+´ENV´ es seteado de forma global, aunque también se devuelve una referencia a esta variable al realizar el require de la librería. Utilizaremos esta referencia para configurar el entorno mediante el método `.configure()`.
+
 ```javascript
-var util = require('util'); // Incluimos la libreria 'util' de NodeJS.
-var pillars = require('pillars').global().configure({
-  uploadsDirectory : './uploads',
-  tempDirectory : './temp'
+require('pillars').configure({
+  server:{port:3030,hostname:'localhost'}, // al configurar la propiedad .server se inicia el servicio.
+  database:{db:'pillarsExample'}, // al configurar la propiedad .database se conecta automáticamente.
+  debug:true, // Mostrar errores detallados y otras opciones de depuración
+  languages:['es','en'] // El primer idioma del listado se utilizará como idioma por defecto.
 });
 
-var app = new App();
-app.languages = ['es','en'];
-app.database = 'primera';
-app.start();
-app
-  .add(new Pillar({id: 'examples',path: '/'})
-    .add(new Beam({id: 'file',path: '/source'},function(gw){
-      // Envimaos el archivo app.js de la aplicación al cliente.
-      gw.file('./app.js','Mi primera aplicación Pillars.js');
-    }))
-    .add(new Beam({id: 'redirection',path: '/redirect'},function(gw){
-      gw.redirect('http://www.google.es');
-    }))
-    .add(new Beam({id: 'json-content',path: '/json'},function(gw){
-      // Enviamos una respuesta aplication/json, para verla correctamente comprueba que tu navegador es capaz de interpretar este tipo de contenido.
-      gw.send({a:'A',b:'B',c:'C'});
-    }))
-    .add(new Beam({id: 'cache-control',path: '/cache'},function(gw){
-      // Comprobamos el funcionamiento de cacheck, creamos una fecha antigua:
-      var lastmod = new Date(0);
-      if(!gw.cacheck(lastmod)){
-        gw.send('Este contenido no ha sido modificado desde '+lastmod.toUTCString());
-      }
-      // No es necesario contemplar el 'else' ya que cacheck emitira un '304' automaticamente si es necesario.
-      // Puedes comprobar en la consola la respuesta '304' y probar sucesivamente escribiendo cualquier parametro query.
-    }))
-    .add(new Beam({id: 'template',path: '/mypage'},function(gw){
-      // Comprobamos el funcionamiento de render con el template de ejemplo.
-      // El template espera las variables {title,h1 y contents}
-      gw.render('./example.jade',{
-        title: 'Mi primer template en Pillars',
-        h1: 'Ejemplo de template básico',
-        contents: '<strong>Hola mundo!</strong>'
-      })
-    }))
-    .add(new Beam({id: 'custom-error',path: '/error/:error'},function(gw){
-      // Utilizaremos los parametros en la ruta para probar cualquier codigo de error, los más comunes tienen una traducción predeterminada.
-      if(['400','403','404','406','408','413','500'].indexOf(gw.params.error)>=0){
-        gw.error(parseInt(gw.params.error),new Error('Probando página de error de forma manual.'));
-      } else {
-        gw.error(404,new Error('El codigo de error no está en la lista.'));
-      }
-    }))
-    .add(new Beam({id: 'timeout',path: '/wait'},function(gw){
-      // Si no respondemos a la solicitud se devolvera un '408', tiempo de la solicitud agotado.
-      // El tiempo de espera puede configurarse mediante pillars.configure({timeout:milisegundos});
-    }))
-    .add(new Beam({id: 'auto-handled-erros',path: '/hups'},function(gw){
-      // Si se genera algun error no manejado en el código de nuestro Beam se emitira un Error500 con el trazado del error y se cerrara la conexión.
-      var c = a + b; // Cometemos un error intencionado.
-      // Los errores 500 son tambien trazados por consola.
-    }))
-    .add(new Beam({id: 'authenticate',path: '/secret'},function(gw){
-      // Este contenido solo sera visible bajo autenticación.
-      // comprobamos si exite autenticación y es correcta, en caso contrario utilizamos .authenticate(msg):
-      if(gw.auth && gw.auth.user=='admin' && gw.auth.pass=='1234'){
-        gw.render('./example.jade',{
-          title: 'El sentido de la vida, el universo y todo lo demás',
-          h1: 'El sentido de la vida, el universo y todo lo demás',
-          contents: '<h2>42</h2><blockquote><p>The Hitchhiker´s Guide to the Galaxy</p></blockquote>'
-        })
-      } else {
-        gw.authenticate('Es necesario usuario y clave para ver este contenido');
-      }
-    }))
-    .add(new Beam({id: 'maintenance',path: '/cerrado'},function(gw){
-      // Esto servira de página "En mantenimiento".
-      gw.send("closed for maintenance");
-    }))
-    .add(new Beam({id: 'maintenance-close',path: '/cerrar'},function(gw){
-      // Moveremos la pagina de mantenimiento a una proridad mayor y configuraremos su ruta para que capture cualquier ruta posible.
-      // Con esto mantendremos el sitio inaccesible.
-      var maintenance = app.get('examples').get('maintenance');
-      maintenance.path = '/*:path';
-      maintenance.priority = 2;
-      gw.send("closed!");
-      // Mediante este ejemplo podemos comprobar como el router aplica cualquier cambio en las rutas de forma automatica.
-      // Tambien comprobamos como modificar nuestro entorno de trabajo en tiempo de ejecución.
-    }))
-    .add(new Beam({id: 'maintenance-open',path: '/abrir',priority:1},function(gw){
-      // Esta ruta prevalecera al 'maintenance', permitiendonos volver a 'abrir' el sitio.
-      var maintenance = app.get('examples').get('maintenance');
-      maintenance.path = '/cerrado';
-      maintenance.priority = 1000;
-      gw.send("open!");
-    }))
-  )
-  // Creamos un nuevo Pillar con funciones adicionales, un home con nuestro codigo fuente y una utilidad para trazar variables globales.
-  .add(new Pillar({id: 'tools',path: '/',priority:1})
-    .add(new Beam({id: 'status',path: '/'},function(gw){
-      // Mostramos la información de estado actual de nuestra app.
-      gw.send("<pre>"+util.inspect(app.routes,{depth:4})+"</pre>"); // util inspect da formato a un objeto JS para poder mostrarlo como String.
-    }))
-    .add(new Beam({id: 'gangway',path: '/request'},function(gw){
-      // Mostramos algunas de las propiedades de gw vistas anteriormente:
-      gw.send("<pre>"+util.inspect({
-        cookie:gw.cookie,
-        ua:gw.ua,
-        ip:gw.ip,
-        host:gw.host,
-        method:gw.method,
-        path:gw.path,
-        query:gw.query,
-        params:gw.params,
-        files:gw.files,
-        session:gw.session,
-        referer:gw.referer
-      },{depth:4})+"</pre>");
-    }))
-    .add(new Beam({id: 'console.log',path: '/console/log/:varName'},function(gw){
-      // Podremos capturar cualquier ruta con el formato "/console/log/xxx" y recibir como parametro 'xxx' utilizando el prefijo ':'.
-      // Tambien podemos usar el prefijo '*:' para capturar cualquier sucesión de directorios en vez de uno solo.
-      // En este caso permitimos elegir una variable global para mostrar:
-      gw.send("<pre>"+util.inspect(global[gw.params.varName],{depth:4})+"</pre>");
-    }))
-  )
+addRoute(new Route({
+  id:'myFirstRoute', // Identificador de nuestro Route, nos permitirá modificar o eliminarlo en cualquier momento.
+  session:true // Propiedad utilizada por el Plugin 'Session', inicia el soporte de sesiones para este manejador.
+},function(gw){
+  gw.session.count = gw.session.count || 0;
+  gw.session.count++;
+  gw.send('Has visto este mensaje '+session.count+' veces');
+}));
+```
+
+En este ejemplo definimos algunas propiedades básicas del entorno y utilizamos la propiedad `.session` de Gangway para contabilizar el número de veces que el usuario visualiza la página.
+
+Hemos configurado una lista de idiomas, al establecer como idioma por defecto el castellano se nos mostrarán los mensajes de consola en este idioma, veremos como utilizar el sistema de traducciones más adelante.
+
+El soporte de sesiones nos lo proporciona el Plugin **Session** que utiliza la propiedad `.session` de Route para iniciar el soporte de sesiones para su correspondiente manejador.
+
+> Puedes conocer las opciones de la propiedad `.server` y `.database` en más profundidad visitando la referencia de Pillars.js
+
+
+
+## Route y Gangway
+
+Vamos a ver un uso en más profundidad de Route y Gangway, en el ejemplo crearemos una estructura de rutas y veremos cómo cambiar su funcionamiento una vez han sido añadidas al entorno.
+
+***
+App.js
+```javascript
+require('pillars').configure({
+  database:{db:'pillarsExample'},
+  debug:true,
+  languages:['es','en']
+}).start();
+
+var Utilities = new Route({
+  id:'Tools',
+  path:'/tools'
+},function(gw){
+  // Podemos enviar HTML directamente por medio del método .html(), .send(String) tiene el mismo funcionamiento.
+  // Utilizaremos este método para crear una página de inicio básica para nuestros ejemplos.
+  gw.html(
+    '<h1>Utilidades</h1>'
+    +'<ul>'
+      +'<li><a href="/tools/status">Estado del entorno</li>'
+      +'<li><a href="/tools/source">C&oacute;digo fuente</li>'
+      +'<li><a href="/tools/errorhandler">Test de error interno</li>'
+      +'<li><a href="/tools/template">Test de platilla HTML</li>'
+      +'<li><a href="/tools/queryparams?a=1&b=2&c=3">Test de par&aacutemetros query</li>'
+      +'<li><a href="/tools/pathparams/a/b/c">Test de par&aacutemetros de ruta</li>'
+      +'<li><a href="/tools/session">Test de sesi&oacute;n</li>'
+      +'<li><a href="/tools/secret">Test de autenticaci&oacute;n b&aacute;sica</li>'
+      +'<li><a href="/tools/static">Directorio</li>'
+      +'<li><a href="/tools/cache">Control de cach&eacute;</li>'
+      +'<li><a href="/tools/edit-routes">A&ntilde;adir Route</li>'
+    +'</ul>'
+  );
+});
+addRoute(Utilities); // o ENV.addRoute(Utilities) indistintamente.
+
+Utilities.addRoute(new Route({
+  id:'Status',
+  path:'/status'
+},function(gw){
+  // Enviamos el estado de nuestro entorno como datos JSON
+  gw.json(ENV.status); // El método .json envía un objeto JS como application/json. .send(Object) tiene el mismo funcionamiento.
+}));
+
+Utilities.addRoute(new Route({
+  id:'Source',
+  path:'/source'
+},function(gw){
+  // Mediante .file() podemos enviar un archivo al cliente, en este caso enviamos el propio fuente de nuestra aplicación.
+  gw.file('./app.js','Código fuente de mi aplicación');
+  // El segundo parámetro fuerza un nuevo nombre para el archivo y con el tercer parámetro a 'true' podríamos forzar la descarga.
+}));
+
+Utilities.addRoute(new Route({
+  id:'ErrorControl',
+  path:'/errorhandler'
+},function(gw){
+  // Cualquier error dentro de un manejador de ruta será gestionado por el framework enviando el correspondiente codigo 500.
+  var a = b + c;
+  // En caso de establecer el modo 'debug' obtendremos el stack del error.
+}));
+
+Utilities.addRoute(new Route({
+  id:'Template',
+  path:'/template'
+},function(gw){
+  // El método .render() nos permite utilizar plantillas.
+  // Establecemos la ruta del template y las variables locales que tendrá disponibles.
+  gw.render('./example.jade',{
+    title: 'Mi primer template en Pillars.js',
+    h1: 'Ejemplo de template básico',
+    contents: '<strong>Hola mundo!</strong>'
+  });
+  // El código del template lo puedes encontrar tras el código de este ejemplo.
+  // Por defecto Pillars.js utiliza JADE aunque pueden añadirse fácilmente otros motores al sistema.
+}));
+
+Utilities.addRoute(new Route({
+  id:'Query',
+  path:'queryparams'
+},function(gw){
+  // Enviamos los parámetros recibidos por query como objeto JSON
+  gw.json(gw.query);
+}));
+
+Utilities.addRoute(new Route({
+  id:'PathParams',
+  path:'/pathparams/:parametro1/*:restoDeRuta'
+},function(gw){
+  // Al establecer la propiedad 'path' podremos usar capturas de parámetros en la ruta
+  // utilizando /: capturaremos un sólo parámetro mientras que con /*: capturaremos cualquier subruta.
+  gw.json(gw.pathParams);
+}));
+
+Utilities.addRoute(new Route({
+  id:'Session',
+  path:'/session',
+  session: true // Algunos Plugins hacen uso de propiedades de ruta, en este caso la propiedad session activa el Plugin Sessions.
+},function(gw){
+  // El Plugin Sessions nos aporta la propiedad .session de Gangway que nos permitirá guardar datos entre diferentes solicitudes.
+  gw.session.contador = gw.session.contador || 0; // Iniciamos la vriable contador.
+  gw.session.contador++;
+  gw.html('Contador:<strong>'+gw.session.contador+'</strong>');
+}));
+
+Utilities.addRoute(new Route({
+  id:'Authenticate',
+  path:'/secret'
+},function(gw){
+  // Este contenido sólo será visible bajo autenticación.
+  // comprobamos si exite autenticación y es correcta, en caso contrario utilizamos .authenticate(msg):
+  if(gw.auth && gw.auth.user=='admin' && gw.auth.pass=='1234'){
+    gw.render('./example.jade',{
+      title: 'El sentido de la vida, el universo y todo lo demás',
+      h1: 'El sentido de la vida, el universo y todo lo demás',
+      contents: '<h2>42</h2><blockquote><p>The Hitchhiker´s Guide to the Galaxy</p></blockquote>'
+    })
+  } else {
+    gw.authenticate('Es necesario usuario y clave para ver este contenido');
+  }
+}));
+
+Utilities.addRoute(new Route({
+  id:'pillarsStatic',
+  path:'/static/*:path'
+  // Utilizamos una ruta abierta mediante '/:', nos permite capturar el resto de la ruta como parámetro.
+},precasts.static({
+        // Mediante el precast 'static' creamos un manejador de directorios estáticos.
+  directory:'./static', // Indicamos el directorio a servir.
+  listing:true // Habilitamos el listado de directorios.
+})));
+
+Utilities.addRoute(new Route({
+  id:'CacheControl',
+  path:'/cache'
+},function(gw){
+  var lastmod = new Date(0); // Establecemos una fecha antigua
+  if(!gw.cacheck(lastmod)){
+    gw.send('Este contenido no ha sido modificado desde '+lastmod.toUTCString());
+  }
+  // Podrás comprobar en la consola o con herramientas de desarrollo en el nevegador como se responde con un código 200 o 304 dependiendo de la caché.
+}));
+
+// Creamos un nuevo Route que usaremos más adelante, simplemente responde con un 'Ok'.
+Extra = new Route({
+  id:'Extra',
+  path:'/new-route'
+},function(gw){
+  gw.send('Ok');
+});
+
+Utilities.addRoute(new Route({
+  id:'editRoutes',
+  path:'/edit-routes'
+},function(gw){
+  // Eliminamos el Route 'CacheControl' del entorno.
+  Utilities.removeRoute('CacheControl');
+  // Localizamos el Route 'ErrorControl' y modificamos su propiedad '.path' y la prioridad
+  Utilities.getRoute('ErrorControl').configure({path:'geterror',priority:900});
+  // Comprobamos si ya hemos añadido el Route adicional o no.
+  if(!Utilities.getRoute('Extra')){
+    // Añadidmos un nuevo Route.
+    Utilities.addRoute(Extra);
+  }
+  gw.html('Se ha a&ntilde;adido una nueva ruta, puedes visitarla <a href="/tools/new-route">aqu&iacute;</a>');
+}));
+
 ```
 
 ***
@@ -400,7 +429,7 @@ example.jade
 ```Jade
 doctype html
 html(lang=gw.language)
-  // Por defecto se añade a locals el objeto 'gw' actual, la libreria 'util' y la función 't12n' con el idioma actual.
+  // Por defecto se añade a locals el objeto 'gw' actual, la librería 'util' y la función 'i18n' con el idioma actual.
   head
     title=title
     meta(charset="utf-8")
@@ -414,3 +443,61 @@ html(lang=gw.language)
         h1=h1
       #page!=contents
 ```
+
+En el ejemplo utilizamos `start()` ya que no hemos establecido configuración del servidor, en este caso se utilizan los valores por defecto que son cualquier hostname y el puerto 3000.
+
+Podemos ver el funcionamiento de diversos métodos de Gangway junto con el uso de estructuras anidadas de Route, en las últimas lineas vemos como modificar una estructura ya creada y en funcionamiento añadiendo nuevo elementos o modificando los existentes.
+
+El sistema de estructuras Route nos permite crear funcionalidades que otros podran integrar en sus aplicaciones, permitiendo a la misma vez adaptar su funcionamiento a nuestra necesidades, eliminando o modificando partes de la estructura.
+
+Adicionalmente es interesante conocer que tanto `ENV` como `Route` y `Gangway` son eventEmitter lo que nos permite un control adicional sobre su funcionamiento.
+
+## Plugins
+
+Los plugins te permiten crear controladores globales que podrán acceder a las propiedades de Route, ampliar las funciones de Gangway o modificar el comportamiento general del framework.
+
+Son la parte central de la gestión de solicitudes en Pillars.js. Cuando se recibe una solicitud HTTP al servidor de Pillars.js se instancia un nuevo objeto Gangway, éste es enviado a una cadena de plugins organizados que irán pasando el control de dicho Gangway al siguiente Plugin.
+
+La construcción de un plugin es muy similar a la de un Route, es necesario especificar unas propiedades y un manejador:
+
+```javascript
+myPlugin = new Plugin({
+        id: 'paramsLog',
+        priority: 1000
+},function(gw,next){
+        console.log(gw.params);
+        next();
+});
+addPlugin(myPlugin);
+```
+
+Este plugin de ejemplo envía a la consola los parámetros de cualquier solicitud recibida y pasa el control al siguiente plugin. Plugin a diferencia de Route recibe dos parámetros en el manejador 'gw' y 'next', next es una función que nos permite pasar el control al siguiente Plugin.
+
+Uno de los Plugins integrados es 'Router' que decide qué objeto Route es el encargado de atender una solicitud concreta, pasando el control al manejador de dicho Route cuando finaliza la cadena de Plugins.
+
+Cuando el control llega al Plugin 'Router', éste busca el Route adecuado para la solicitud, en caso de encontrar uno guarda la referencia en la propiedad `routing` de Gangway. En caso contrario reponde con un 404 y detiene la cadena de Plugins.
+
+Desde cualquier Plugin con prioridad posterior a 'Router' se tendrá acceso a la propiedad `gw.routing` que tiene el siguiente formato:
+- `routing.routes`: Cadena de Routes que se ha seguido si estos han sido anidados, en orden de descendencia.
+- `routing.handlers`: Manejador o manejadores del Route que responderá a la ruta. Serán llamados al finalizar la cadena de Plugins.
+- `routing.options`: Objeto con las propiedades del Route que atenderá la solicitud, propias y heredadas de otros Routes superiores.
+- `routing.check(prop, preset)`: Utilidad para comprobar propiedades del Route pudiendo recibir el valor `preset` en caso de no estar definida.
+
+La propiedad `gw.routing` nos permite crear Plugins que sólo se ejecutarán ante configuraciones concretas Route, por ejemplo un Plugin que realize log como el ejemplo anterior pero sólo para objetos Route que tengan la propiedad 'log=true':
+
+```javascript
+myPlugin = new Plugin({
+        id: 'logPlugin'
+},function(gw,next){
+        var log = gw.routing.check('log');
+        if(log===true){
+                console.log(gw.path,gw.params);
+        }
+        next();
+});
+addPlugin(myPlugin);
+```
+
+Mediante Plugins podemos actuar tanto antes como después de pasar por el Router, pudiendo por ejemplo modificar la ruta o métodos antes del Router o comprobar propiedades del objeto Route cuando éste ya ha sido seleccionado. Cada Plugin puede modificar o extender las propiedades y métodos de Gangway para nuestro manejador, por ejemplo el Plugin 'Sessions' nos ofrece la propiedad `gw.session` en la cual se encarga de insertar los valores almacenados en la sesión y guardar los cambios una vez finalizada la solicitud.
+
+Los Plugins ofrecen una forma de añadir funcionalidades a Pillars.js o modificar su comportamiento general, esto es útil para crear Plugins genéricos que añadan funciones a cualquier proyecto o para realizar tareas comunes entre diferentes manejadores puediendo disparar el Plugin sólo ante ciertas propiedades de Route.
