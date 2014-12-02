@@ -41,7 +41,7 @@ Bajo un enfoque sencillo y modular te permitirá introducirte en Node.js con una
   - *Renderer*, da **soporte a cualquier motor de plantillas** y gestiona la cache de forma centralizada.
   - *Logger*, permite crear grupos de log y administrar los almacenes asociados a cada uno.
   - *Mailer*, envio de mails *(integrado con node-mailer)*
-  - *Cron*, programación de tareas automatizadas *(integrado con node-cron)*
+  - *Cron*, programación de tareas automatizadas
 
 - _**Y además**_
   - Paneles de control para gestionar tu proyecto.
