@@ -52,7 +52,7 @@ Bajo un enfoque sencillo y modular te permitirá introducirte en Node.js con una
 
 ## Preparando el entorno (Solo para noveles en Node.js)
 
-Para empezar a utilizar Pillars.js necesitas tener instalado **NodeJS**, **NPM** y **MongoDB**, en los siguientes enlaces puedes encontrar como instalar tanto [NodeJS como NPM](http://nodejs.org/) y [MongoDB](https://www.mongodb.org/downloads).
+Para empezar a utilizar Pillars.js necesitas tener instalado **NodeJS** y **MongoDB**, en los siguientes enlaces puedes encontrar como instalar tanto [NodeJS](http://nodejs.org/) y [MongoDB](https://www.mongodb.org/downloads).
 
 Creamos un nuevo directorio para nuestro primer proyecto Pillars.js y añadimos los dos archivos básicos para comenzar a trabajar: *package.json* (un descriptor de nuestra aplicación) y *app.js* (el archivo principal de nuestro proyecto).
 
