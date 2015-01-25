@@ -6,7 +6,7 @@
  - [Route](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#route)
  - [Gangway](Comenzando-con-Pillars.js#gangway-gw)
  - [Plugin (breve) ](Comenzando-con-Pillars.js#plugin)
-- [Una app sencilla](Comenzando-con-Pillars.js#una-aplicaci%C3%B3n-sencilla)
+- [Una app sencilla](Comenzando-con-Pillars.js#una-aplicación-sencilla)
 
 Profundizando un poco...
 - [Route y Gangway](Comenzando-con-Pillars.js#route-y-gangway)
