@@ -92,7 +92,7 @@ Main concepts in Pillars.js are:
 - **Gangway**: An object with all information of the request and methods to manage the request and response.
 - **Plugin**: Allows add additional controllers to the environment. Plugins can modify how runs Route Class and gangway object, can access to their properties too.
 
-## ENV (Environment)
+### ENV (Environment)
 
 With the global variable `ENV` you can manage the environment of the application. It´s an EventEmitter and it´s the main place to configure the environment, can access to `ENV` properties and methods from  anywhere of application. 
 
@@ -141,7 +141,7 @@ Finally you have methods that allows manage routes and plugins in application:
 - `addPlugin()`: Add a new plugin to application. Through `removePlugin()` and `getPlugin()` can delete and modify plugins already inserted. The `ÈNV.plugins` property returns a list of plugins sorted by priority.
 
 
-## Route
+### Route
 
 This class allows to associate a handler with a route (path) with an specific configuration. A route object consists in a handler and in a several properties that allows to take the control about when and where runs this handler.
 
@@ -195,7 +195,7 @@ To establish order in route objects can use `.priority` property, by default is 
 Also have the `.active` property, which defaults is `true`, and allows disable a route object with the corresponding descendence.
 
 
-## Gangway (gw)
+### Gangway (gw)
 
 Gangway is the HTTP request, if you've worked with Node.js `request` and `response` objects will be familiar. In Pillars.js these objects are Gangway properties. A gangway object consists in client request fully parsed and ordered for usage.
 
@@ -226,7 +226,7 @@ In each HTTP request to the server, a gangway object is created and is sent to t
 - **`.error(code, data)`**: With this method can show *error messages* manually, allows specify a *status-code (404, 500, ...)* and an *Error* object if needed. The *Error* object dont show to the client the error message if `ENV.debug` is set to *false*.
 
 
-## Plugin *(brief)*
+### Plugin *(brief)*
 
 This class provides control over the requests in a different level that Route does it. Plugins do not work over routes (paths), but rather are executed serially for each application. Plugins allows extend how Pillars.js works, expanding possibilities.
 
