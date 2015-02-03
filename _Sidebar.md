@@ -1,5 +1,4 @@
 ####**Getting Started - ENGLISH**
-- [Scope](Pillars.js-Getting-Started#scope)
 - [Setting Environment](Pillars.js-Getting-Started#setting-the-environment-nodejs-beginners)
 - [The Framework](Pillars.js-Getting-Started#the-frameworkk)
  - [ENV](Pillars.js-Getting-Started#env-environment)
