@@ -14,7 +14,7 @@ Deepening...
 ---
 
 ####**Getting Started - ESPAÑOL**
-- [Alcance](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#alcance)
+- [Alcance](https://github.com/bifuer/pillars/wiki/alcance-pillarsjs)
 - [Preparar el entorno](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#preparando-el-entorno-solo-para-noveles-en-nodejs)
 - [El Framework](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#el-framework)
  - [ENV](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#env-entorno)
