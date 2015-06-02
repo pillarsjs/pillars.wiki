@@ -1,11 +1,11 @@
 # Bienvenido a **Pillars.js**, un framework de desarrollo web modular y escalable en NodeJS.
 
-Bajo un enfoque sencillo y modular te permitirá introducirte en Node.js con una cuesta de aprendizaje suave, si eres un programador JS avanzado obtendrás un entorno de trabajo organizado y eficaz.
+Bajo un enfoque sencillo y modular te permitirá introducirte al desarrollo web en Node.js con una curva de aprendizaje suave, si eres un programador JS avanzado obtendrás un entorno de trabajo organizado y eficaz.
 
 
 ## Preparando el entorno (Solo para noveles en Node.js)
 
-Para empezar a utilizar Pillars.js necesitas tener instalado **NodeJS** y **MongoDB**, en los siguientes enlaces puedes encontrar como instalar tanto [NodeJS](http://nodejs.org/) y [MongoDB](https://www.mongodb.org/downloads).
+Para empezar a utilizar Pillars.js necesitas tener instalado **NodeJS**, en el siguiente enlace puedes encontrar como instalar [NodeJS](http://nodejs.org/).
 
 Creamos un nuevo directorio para nuestro primer proyecto Pillars.js y añadimos los dos archivos básicos para comenzar a trabajar: *package.json* (un descriptor de nuestra aplicación) y *app.js* (el archivo principal de nuestro proyecto).
 
@@ -26,11 +26,17 @@ Ahora utilizaremos *npm* para cargar nuestras dependencias, utilizando el comand
 Ya podemos empezar a utilizar Pillars.js, en el archivo *app.js* escribiremos un ejemplo básico para comprobar el funcionamiento:
 
 ```javascript
-require('pillars').start();
+var project = require('pillars');
 
-addRoute(new Route(function(gw){
-  gw.send("Hola Mundo");
-}));
+project.services.get('http').configure({port:3000}).start();
+
+project.routes.add(new Route({
+  id: 'Home',
+  path: '/',
+  method: ['get','post']
+},function(gw){
+  gw.html("<h1>Hello World!!</h1>");
+});
 ```
 
 > Podemos arrancar nuestra aplicación ejecutando el comando `node app.js` en el directorio de nuestro proyecto.
@@ -39,62 +45,54 @@ addRoute(new Route(function(gw){
 ## El framework
 
 Los conceptos principales en los que se basa Pillars.js son:
-- **ENV**: Punto central de configuración y gestión de nuestro proyecto, permite añadir controladores de ruta (Route) y Plugins entre otras funciones.
-- **Route**: Controlador de ruta, define una ruta y propiedades adicionales para un manejador/controlador. Recibe un objeto Gangway como parámetro y son anidables.
-- **Gangway**: Un objeto con todas las propiedades y métodos relacionados con la gestión de una solicitud.
-- **Plugin**: Permite añadir controladores al entorno general, pueden modificar el funcionamiento de Gangway y Route, y acceder a sus propiedades.
+- **Environment/project**: Punto central de configuración y gestión de nuestro proyecto, permite añadir controladores de ruta (Route) y Plugins entre otras funciones, se obtiene al hacer el require de 'pillars'.
+- **Route**: Controlador de ruta, clase con la que podremos crear un manejador/controlador y su configuración. Recibe un objeto Gangway como parámetro y son anidables.
+- **Gangway**: Un objeto con todas las propiedades y métodos relacionados con la gestión de una solicitud, es una envoltura 'limpia' para los objetos 'request' y 'response' propios de Node.js.
+- **Plugin**: Clase que permite crear controladores para el entorno general, pueden modificar el funcionamiento de Gangway y Route, y acceder a sus propiedades.
 
-### ENV (Entorno)
+### Projecto (Environment)
 
-Mediante la variable global `ENV` administramos el entorno de la aplicación Pillars.js. Es un EventEmitter que sirve de punto central de configuración, podremos acceder a las propiedades y métodos de ENV desde cualquier módulo de nuestra aplicación.
+Al utilizar `var project = require('pillars')` obtenemos un referencia al entorno, o lo que es lo mismo, el punto central de trabajo para nuestro proyecto. Nos permite configurar el funcionamiento general del sistema y nos da acceso centralizado a todos sus elementos: Extructura de rutas/controladores, Plugins funcionando, Servicios disponibles y otras propiedades del sistema.
 
-Para establecer el entorno sólo es necesario realizar la llamada `require('pillars')`, esto dispondrá de forma global acceso a las clases, objetos y funciones necesarias para trabajar con Pillars.js, como `ENV`, `Route`, `Plugin`, `addRoute()`, entre otras.
+Al invocar por primera vez la libreria pillars se establecen de forma global las clases mas importantes como Route y Plugin que podrás usar inmediatamente.
 
-Por ejemplo podremos configurar nuestro servicio HTTP por medio de `ENV.server` estableciendo las propiedades `hostname` y `port`, también podremos establecer el tiempo máximo de espera `timeout` o el tamaño máximo de subida de archivos `maxUploadSize`.
+Pillars.js utiliza servicios para cualquier elemento que sea compartido por todo el entorno, como pueden ser, conexiones a bdd, servicio HTTP o HTTPS etc. Por defecto Pillars.js tiene disponible un solo servicio preconfigurado de tipo HttpService, por lo que no necesitaremos crear uno a menos que necesitemos varios servicios HTTP/S.
+
+Accedemos a los servicios por medio de la propiedad `project.services`, un ObjectArray en el que podremos localizar cualquiera de los servicios disponibles en el sistema. En el siguiente código puedes ver una configuración sencilla del servidor por defecto.
 
 ```javascript
-require('pillars');
-ENV.server = {
-        hostname:'localhost',
-        port: 3030,
-        timeout: 30000
-};
+var project = require('pillars');
+
+project.services.get('http').configure({
+  port:3000,
+  timeout: 30*1000,
+  hostname: 'sub.dom.ext'
+}).start();
+
 ```
 
-También podremos establecer el modo `debug` o los datos de conexión a la base de datos. En este sentido nos ayudará el método `ENV.configure()` para configurar múltiples propiedades en una sola función:
+La configuración de variables de entorno esta disponible en `project.config`, podremos configurar varias propiedades a la vez mediante el metodo `project.configure({...})`
 
 ```javascript
-require('pillars').configure(
-  debug: true, // Por defecto false.
-  server: {
-    hostname:'localhost',
-    port: 3030,
-    timeout: 30000
-  },
-  database: {
-    hostname:'localhost',
-    port: 27017,
-    db: 'PillarsExample'
-  }
+var porject = require('pillars').configure(
+  debug: true, // Por defecto false
+  renderReload: true // Detiene el uso de cache de templates
 );
 ```
 
-Por defecto Pillars.js no inicia el servico HTTP ni la conexión a base de datos, los métodos `ENV.start([config[,callback]])` y `ENV.stop([callback])` inician y detienen el servicio HTTP, mientras `ENV.connect([config[,callback]])` y `ENV.disconnect([callback])` conectan y desconectan la base de datos.
-Si se establece la propiedad `.server` o `.database` se procede a utilizar dichas configuraciones para iniciar el servicio HTTP o conectar a la base de datos en cada caso de forma automática.
+Por último tenemos los métodos que nos permiten administrar las rutas y plugins de nuestra aplicación, todas la rutas/controladores de nuestro proyecto se encuentran en el ObjectArray `project.routes` y los Plugins en `project.plugins`:
 
-Por último tenemos los métodos que nos permiten administrar las rutas y plugins de nuestra aplicación:
+- `project.routes.add(new Route())`: Añade una nueva ruta/controlador al sistema. Por medio de `remove()` y `get()` podremos eliminar y modificar respectivamente rutas ya insertadas. Cada objeto Route a su vez contiene una propiedad `.routes` en la que podremos añadir sub rutas, pudiendo crear un arbol de rutas dependientes unas de otras, las rutas anidadas heredan las configuraciones de sus antecesores.
 
-- `addRoute()`: Añade una nueva ruta al sistema. Por medio de `removeRoute()` y `getRoute()` podremos eliminar y modificar respectivamente rutas ya insertadas. La propiedad `ENV.routes` devuelve una lista de las rutas ordenadas por prioridad.
-
-- `addPlugin()`: Añade un nuevo plugin al sistema. Por medio de `removePlugin()` y `getPlugin()` podremos eliminar y modificar respectivamente plugins ya insertados. La propiedad `ENV.plugins` devuelve una lista de los plugins ordenados por prioridad.
+- `project.plugins.add(new Plugin())`: Añade un nuevo plugin al sistema. Por medio de `remove()` y `get()` podremos eliminar y modificar respectivamente plugins ya insertados.
 
 
 ### Route
 
-Es una clase que te permite asociar un controlador/manejador para una ruta y configuración concretas, un objeto Route consiste en una función manejador y una serie de propiedades que servirán para controlar cuándo y cómo ejecutar dicho manejador, la forma más básica de crear un objeto Route es declarando sólo su manejador, dejando las opciones por defecto:
+Clase que permite asociar un controlador/manejador para una ruta y configuración concretas, un objeto Route consiste en una función manejador y una serie de propiedades que servirán para controlar cuándo y cómo ejecutar dicho manejador, la forma más básica de crear un objeto Route es declarando sólo su manejador, dejando las opciones por defecto:
 
 ```javascript
-myRoute = new Route(function(gw){
+var myRoute = new Route(function(gw){
   gw.send('¡Hola Mundo!');
 });
 ```
@@ -102,10 +100,10 @@ myRoute = new Route(function(gw){
 Aunque en general necesitaremos configurar nuestro Route de la siguiente forma:
 
 ```javascript
-myRoute = new Route({ // Configuración
+var myRoute = new Route({ // Configuración
   id:'Status',
   path:'admin/status',
-  method:'get'
+  method:['get','post']
 },function(gw){ // Manejador
   gw.send('¡Hola Mundo!');
 });
@@ -118,13 +116,14 @@ Route establece por defecto valores para las siguientes propiedades si no son es
 Los objetos Route a su vez pueden tener sub-rutas, de la misma forma que podemos añadir objetos Route al entorno, podemos añadirlos también como 'hijos' de otro objeto Route, estos funcionarán como subrutas, permitiéndonos organizar el árbol de rutas de forma más orgánica y como veremos más adelante nos servirá para trabajar con propiedades por herencia y tener un control organizado sobre grupos de controladores.
 
 ```javascript
-new Route({
+var adminArea = new Route({
   id: 'Administration',
   path: '/admin'
 },function(gw){
   gw.send('Admin area');
-})
-  .addRoute(new Route({
+});
+
+adminArea.routes.add(new Route({
     id: 'Status',
     path: '/status'
   },function(gw){
@@ -134,11 +133,11 @@ new Route({
 
 El objeto Route con el id 'Status' responderá a la ruta '/admin/status'. Si desactivamos al Route con el id 'Administration', dejarán de estar disponibles todos sus descendientes.
 
-Para poder establecer un orden en los objetos Route disponemos de la propiedad `.priority` que por defecto es `1000` y nos permite controlar el orden en el que serán comprobados por el Router. También disponemos de la propiedad `.active` que por defecto es `true` y nos permite desactivar un Route junto con su correspondiente descendencia.
+También disponemos de la propiedad `.active` que por defecto es `true` y nos permite desactivar un Route junto con su correspondiente descendencia.
 
 ### Gangway (gw)
 
-Es la solicitud HTTP, si ya has trabajado con Node.js estarás acostumbrado a los objetos `request` y `response`. En Pillars.js estos objetos son propiedades de Gangway, un objeto Gangway consiste en la solicitud del cliente completamente parseada y organizada para su uso. Con cada solicitud al servidor HTTP se crea un objeto Gangway que es enviado al manejador correspondiente. Algunas de las propiedades y métodos de Gangway:
+Es la solicitud HTTP, si ya has trabajado con Node.js estarás acostumbrado a los objetos `request` y `response`. En Pillars.js estos objetos son propiedades de Gangway, un objeto Gangway consiste en la solicitud del cliente completamente parseada y organizada para su uso. Con cada solicitud al servidor HTTP se crea un objeto Gangway que es enviado al Route/manejador correspondiente. Algunas de las propiedades y métodos de Gangway:
 
  - **`.cookie`**: Devuelve un objeto con el contenido de la *cookie*, si existiese.
  - **`.ua`**: Un objeto con información sobre el agente de usuario, `.mobile` nos indica (*booleano*) si el cliente es un dispositivo móvil y el resto de propiedades nos aporta información sobre el sistema operativo y el navegador (os,engine,browser).
@@ -157,12 +156,13 @@ Es la solicitud HTTP, si ya has trabajado con Node.js estarás acostumbrado a lo
 > en la referencia.
 
  - **`.setHeader(name, value)`**: Añade un encabezado a la respuesta. `getHeader(name)` y `removeHeader(name)`, nos permite leer un valor de encabezado ya existente o eliminarlo.
+ - **`.setCookie(name, value, config)`**: Prepara una cookie para adjuntar a la respuesta.
  - **`.send(data)`**: Envía el contenido especificado al cliente y termina la petición, si *data* es un *objeto* se convertirá en *JSON* y la respuesta se enviará como *'aplication/json',* si data es un *string* será enviado como *'text/html'*.
  - **`.file(path, clientname, download)`**: Envía un archivo al cliente, mediante `clientname` podremos especificar un nombre que será utilizado en el diálogo de guardado y con `download=true` podremos forzar la descarga del mismo. Por defecto el nombre es el que corresponda en la ruta y forzar descarga es *false*. Adicionalmente, el archivo será **comprimido** antes de su envío y quedará guardada su versión comprimida para sucesivas peticiones, este método es compatible con el protocolo de **partes HTTP** por lo que si la descarga es interrumpida podrá continuar en una siguiente solicitud desde el último byte recibido. Este método también tiene *gestión de caché automática*, por lo que si el cliente ya tiene el archivo no volverá a ser enviado y se responderá con un código *304*.
  - **`.cacheck(lastmod)`**: Nos permite gestionar la caché del cliente, debemos pasar un objeto *Date* indicando la última fecha de modificación del contenido que será enviado, este método responderá con *false* si el cliente no tiene cacheado el contenido y *true* junto con un *304* automáticamente si el cliente ya dispone del contenido. La forma ideal de utilizar este método es como condición en una sentencia *if*, de la forma `if(!cacheck(lastmod)){}`.
  - **`.authenticate(msg)`**: Envía un mensaje de *autenticación HTTP básica* con el código *401*. Podremos comprobar las credenciales del usuario en la propiedad `.auth` de Gangway, este objeto contendrá el nombre de usuario y contraseña indicados por el cliente en las propiedades `.user` y `.pass`.
  - **`.redirect(location)`**: Redirige la solicitud a otra dirección mediante un código *301*.
- - **`.render(template, locals)`**: Definiendo la ruta a un template y la variables de entorno con las que debe trabajar enviaremos al cliente el resultado como HTML, por defecto el motor de plantillas es *JADE* y la gestión de caché de las plantillas es automática. Pillars.js permite añadir nuevos motores de plantillas mediante `renderer.addEngine(ext,compiler)`.
+ - **`.render(template, locals)`**: Definiendo la ruta a un template y la variables de entorno con las que debe trabajar enviaremos al cliente el resultado como HTML, por defecto el motor de plantillas es *JADE* y la gestión de caché de las plantillas es automática. Pillars.js permite añadir nuevos motores de plantillas mediante `templated.addEngine(ext,compiler)`.
  - **`.error(code, data)`**: Mediante este método podemos mostrar mensajes de *error* manualmente, nos permite especificar un *status-code (404, 500...)* y un objeto *Error* si fuese necesario, el objeto *Error* no se mostrará al cliente si la variable de entorno `debug` es *false*.
 
 ### Plugin
@@ -174,9 +174,7 @@ Es una clase que nos da control sobre las solicitudes a un nivel distinto a Rout
 
 ## Una aplicación sencilla
 
-Para crear una aplicación Pillars.js comenzaremos por configurar el entorno, será necesario especificar una configuración de servidor, unos datos de acceso a la base de datos y configuraremos algunas opciones adicionales.
-
-´ENV´ es seteado de forma global, aunque también se devuelve una referencia a esta variable al realizar el require de la librería. Utilizaremos esta referencia para configurar el entorno mediante el método `.configure()`.
+Para crear una aplicación Pillars.js comenzaremos por configurar el entorno.
 
 ```javascript
 require('pillars').configure({
