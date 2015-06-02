@@ -18,7 +18,7 @@ Deepening...
  - [Bienvenido](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#bienvenido-a-pillarsjs-un-framework-de-desarrollo-web-modular-y-escalable-en-nodejs)
  - [Preparar el entorno](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#preparando-el-entorno-solo-para-noveles-en-nodejs)
  - [El Framework](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#el-framework)
- - [ENV](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#env-entorno)
+ - [Proyecto (environment)](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#proyecto-environment)
  - [Route](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#route)
  - [Gangway](Comenzando-con-Pillars.js#gangway-gw)
  - [Plugin ](Comenzando-con-Pillars.js#plugin)
