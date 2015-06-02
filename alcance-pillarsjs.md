@@ -1,6 +1,6 @@
 ## Alcance
 
-  - **Negociación HTTP**
+- **Negociación HTTP**
   - **Envío de archivos** con *compresión*, *gestión de caché* y 'byte-range' automática (compatible con streaming y **recuperación de descargas**).
   - Rutas parametrizadas y **multi-idioma**.
   - Parser de solicitudes para form-urlencoded, multipart y json
