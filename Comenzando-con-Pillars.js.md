@@ -52,7 +52,7 @@ Los conceptos principales en los que se basa Pillars.js son:
 - **Gangway**: Un objeto con todas las propiedades y métodos relacionados con la gestión de una solicitud, es una envoltura 'limpia' para los objetos 'request' y 'response' propios de Node.js.
 - **Plugin**: Clase que permite crear controladores para el entorno general, pueden modificar el funcionamiento de Gangway y Route, y acceder a sus propiedades.
 
-### Projecto (Environment)
+### Proyecto (Environment)
 
 Al utilizar `var project = require('pillars')` obtenemos un referencia al entorno, o lo que es lo mismo, el punto central de trabajo para nuestro proyecto. Nos permite configurar el funcionamiento general del sistema y nos da acceso centralizado a todos sus elementos: Extructura de rutas/controladores, Plugins funcionando, Servicios disponibles y otras propiedades del sistema.
 
