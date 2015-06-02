@@ -1,6 +1,8 @@
 ```javascript
 var project = require('pillars');
 
+project.services.get('http').configure({port:3000}).start();
+
 project.routes.add(new Route({
   id: 'Home',
   path: '/',
