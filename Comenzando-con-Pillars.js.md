@@ -1,4 +1,4 @@
-# Bienvenido a **Pillars.js**, un framework de desarrollo web modular y escalable en NodeJS.
+# Bienvenido a **Pillars.js**, framework de desarrollo web para Node.js
 
 Bajo un enfoque sencillo y modular te permitirá introducirte al desarrollo web en Node.js con una curva de aprendizaje suave, si eres un programador JS avanzado obtendrás un entorno de trabajo organizado y eficaz.
 
@@ -51,6 +51,18 @@ Los conceptos principales en los que se basa Pillars.js son:
 - **Route**: Controlador de ruta, clase con la que podremos crear un manejador/controlador y su configuración. Recibe un objeto Gangway como parámetro y son anidables.
 - **Gangway**: Un objeto con todas las propiedades y métodos relacionados con la gestión de una solicitud, es una envoltura 'limpia' para los objetos 'request' y 'response' propios de Node.js.
 - **Plugin**: Clase que permite crear controladores para el entorno general, pueden modificar el funcionamiento de Gangway y Route, y acceder a sus propiedades.
+
+Pillars.js incluye una serie de librerías adicionales desarrolladas de forma paralela al framework:
+- Crier: Sistema de gestión de logs.
+- Procedure: Utilidad para facilitar la escritura de conjuntos de sentencias asíncronas.
+- Templated: Gestor de motores de plantillas con gestión de cache de las compilaciones.
+- Textualization: Ofrece soporte i18n para JS.
+- ObjectArray: Utilizado intensivamente en Pillars.js para organizar/gestionar conjuntos de objetos.
+- String.format: Método para la clase String que permite formatear plantillas de texto.
+- Date.format: Método para la clase Date que permite formatear fechas de forma sencilla.
+- JSON.decycled: Conjunto de métodos para la clase JSON que solucionan los problemas de referencias circulares entre otros.
+- JSON.crypt: Utilidad de encriptado/desencriptado de objetos JS.
+- Scheduled: Gestor de tareas programadas al estilo cron.
 
 ### Proyecto (Environment)
 
