@@ -53,16 +53,16 @@ Los conceptos principales en los que se basa Pillars.js son:
 - **Plugin**: Clase que permite crear controladores para el entorno general, pueden modificar el funcionamiento de Gangway y Route, y acceder a sus propiedades.
 
 Pillars.js incluye una serie de librerías adicionales desarrolladas de forma paralela al framework:
-- Crier: Sistema de gestión de logs.
-- Procedure: Utilidad para facilitar la escritura de conjuntos de sentencias asíncronas.
-- Templated: Gestor de motores de plantillas con gestión de cache de las compilaciones.
-- Textualization: Ofrece soporte i18n para JS.
-- ObjectArray: Utilizado intensivamente en Pillars.js para organizar/gestionar conjuntos de objetos.
-- String.format: Método para la clase String que permite formatear plantillas de texto.
-- Date.format: Método para la clase Date que permite formatear fechas de forma sencilla.
-- JSON.decycled: Conjunto de métodos para la clase JSON que solucionan los problemas de referencias circulares entre otros.
-- JSON.crypt: Utilidad de encriptado/desencriptado de objetos JS.
-- Scheduled: Gestor de tareas programadas al estilo cron.
+- **Textualization**: Ofrece soporte i18n para JS.
+- **Scheduled**: Gestor de tareas programadas al estilo cron.
+- **Crier**: Sistema de gestión de logs.
+- **Procedure**: Utilidad para facilitar la escritura de conjuntos de sentencias asíncronas.
+- **Templated**: Gestor de motores de plantillas con gestión de cache de las compilaciones.
+- **ObjectArray**: Utilizado intensivamente en Pillars.js para organizar/gestionar conjuntos de objetos.
+- **String.format**: Método para la clase String que permite formatear plantillas de texto.
+- **Date.format**: Método para la clase Date que permite formatear fechas de forma sencilla.
+- **JSON.decycled**: Conjunto de métodos para la clase JSON que solucionan los problemas de referencias circulares entre otros.
+- **JSON.crypt**: Utilidad de encriptado/desencriptado de objetos JS.
 
 ### Proyecto (Environment)
 
