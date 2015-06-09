@@ -1,5 +1,5 @@
 ####**Getting Started - ESPAÑOL**
- - [Alcance](https://github.com/bifuer/pillars/wiki/alcance-pillarsjs)
+ - [Alcance](https://github.com/bifuer/pillars/wiki/Alcance)
  - [Bienvenido](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#bienvenido-a-pillarsjs-un-framework-de-desarrollo-web-modular-y-escalable-en-nodejs)
  - [Preparar el entorno](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#preparando-el-entorno-solo-para-noveles-en-nodejs)
  - [El Framework](https://github.com/bifuer/pillars/wiki/Comenzando-con-Pillars.js#el-framework)
