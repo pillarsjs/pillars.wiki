@@ -72,7 +72,7 @@ Al invocar por primera vez la librería pillars se establecen de forma global la
 
 Pillars.js utiliza servicios para cualquier elemento que sea compartido por todo el entorno, como pueden ser, conexiones a bdd, servicio HTTP o HTTPS etc. Por defecto Pillars.js tiene disponible un solo servicio preconfigurado de tipo HttpService, por lo que no necesitaremos crear uno a menos que necesitemos varios servicios HTTP/S.
 
-Accedemos a los **servicios** por medio de la propiedad `project.services`, un (ObjectArray)[https://github.com/bifuer/ObjectArray] en el que podremos localizar cualquiera de los servicios disponibles en el sistema. En el siguiente código puedes ver una configuración sencilla del servidor por defecto.
+Accedemos a los **servicios** por medio de la propiedad `project.services`, un [ObjectArray](https://github.com/bifuer/ObjectArray) en el que podremos localizar cualquiera de los servicios disponibles en el sistema. En el siguiente código puedes ver una configuración sencilla del servidor por defecto.
 
 ```javascript
 var project = require('pillars');
