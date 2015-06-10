@@ -88,13 +88,13 @@ project.services.get('http').configure({
 La configuración de **variables de entorno** está disponible en `project.config`, podremos configurar varias propiedades a la vez mediante el método `project.configure({...})`, en el ejemplo vemos algunas de las propiedades disponibles.
 
 ```javascript
-var project = require('pillars').configure(
+var project = require('pillars').configure({
   debug: true, // Por defecto false
   renderReload: true, // Detiene el uso de cache de templates
   cors: false, // determina los origines permitidos para CORS
   cacheMaxSize : 250*1024*1024, // establece el tamaño máximo de la cache en memoria dedicada a archivos servidos
   fileMaxAge : 7*24*60*60, // Caducidad por defecto de los archivos servidos
-);
+});
 ```
 
 Por último tenemos los métodos que nos permiten administrar las **rutas** y **plugins** de nuestra aplicación, todas la rutas/controladores de nuestro proyecto se encuentran en el ObjectArray `project.routes` y los Plugins en `project.plugins`:
