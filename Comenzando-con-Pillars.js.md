@@ -93,7 +93,7 @@ La configuración de **variables de entorno** está disponible en `project.confi
 var project = require('pillars').configure({
   debug: true, // Por defecto false
   renderReload: true, // Detiene el uso de cache de templates
-  cors: false, // determina los origines permitidos para CORS
+  cors: false, // determina los orígenes permitidos para CORS
   cacheMaxSize : 250*1024*1024, // establece el tamaño máximo de la cache en memoria dedicada a archivos servidos
   fileMaxAge : 7*24*60*60, // Caducidad por defecto de los archivos servidos
 });
