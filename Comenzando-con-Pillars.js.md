@@ -108,7 +108,7 @@ Por último tenemos los métodos que nos permiten administrar las **rutas** y **
 
 ### Route
 
-Clase que permite asociar un controlador/manejador para una ruta y configuración concretas, un objeto Route consiste en una función manejador y una serie de propiedades que servirán para definir cuándo y cómo ejecutar dicho manejador, la forma más básica de crear un objeto Route es declarando sólo su manejador, dejando las opciones por defecto:
+Clase que permite asociar un manejador(handler) con una configuración concreta. Un objeto Route consiste en un manejador y una serie de propiedades que servirán para definir cuándo y cómo ejecutar éste, la forma más básica de crear un *objeto route* es declarando sólo su manejador, dejando las opciones por defecto:
 
 ```javascript
 var myRoute = new Route(function(gw){
@@ -116,7 +116,7 @@ var myRoute = new Route(function(gw){
 });
 ```
 
-Aunque en general necesitaremos configurar nuestro Route de la siguiente forma:
+Aunque en general necesitaremos declarar el objeto definiendo también un *objeto de configuración*:
 
 ```javascript
 var myRoute = new Route({ // Configuración
