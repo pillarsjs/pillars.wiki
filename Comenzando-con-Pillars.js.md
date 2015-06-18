@@ -132,7 +132,7 @@ Route establece por defecto valores para las siguientes propiedades si no son es
 - .path: Por defecto es '/'
 - .method: por defecto son todos.
 
-Los objetos Route a su vez pueden tener sub-rutas, de la misma forma que podemos añadir objetos Route al entorno, podemos añadirlos también como 'hijos' de otro objeto Route, estos funcionarán como subrutas, permitiéndonos organizar el árbol de rutas de forma más orgánica y como veremos más adelante nos servirá para trabajar con propiedades por herencia y tener un control organizado sobre grupos de controladores.
+Los *objetos route* a su vez pueden tener otros *objetos route* como hijos. Éstos funcionarán como sub-controladores, permitiéndonos organizar el árbol de controladores de forma más orgánica y como veremos más adelante nos servirá para trabajar con propiedades con herencia y tener un control organizado sobre grupos de controladores.
 
 ```javascript
 var adminArea = new Route({
