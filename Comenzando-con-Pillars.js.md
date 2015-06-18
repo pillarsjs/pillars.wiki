@@ -70,7 +70,9 @@ Al utilizar `var project = require('pillars')` obtenemos un referencia al entorn
 
 Al invocar por primera vez la librería pillars se establecen de forma global las clases más importantes como Route y Plugin que podrás usar inmediatamente.
 
-Pillars.js utiliza servicios para cualquier elemento que sea compartido por todo el entorno, como pueden ser, conexiones a bdd, servicio HTTP o HTTPS etc. Por defecto Pillars.js tiene disponible un solo servicio preconfigurado de tipo HttpService, por lo que no necesitaremos crear uno a menos que necesitemos varios servicios HTTP/S.
+Pillars.js utiliza los *servicios* como una entidad compartida por todo el entono, a los cuales podrán acceder para interactuar con éstos otros módulos que se incluyan en el proyecto. Los *servicios* ofrecen una estructura transversal para todo el código del proyecto.
+
+Pillars.js tiene disponible un servicio preconfigurado de tipo HttpService, por lo que no es necesario crear uno. (a menos que necesitemos varios servicios HTTP/S).
 
 Accedemos a los **servicios** por medio de la propiedad `project.services`, un [ObjectArray](https://github.com/bifuer/ObjectArray) en el que podremos localizar cualquiera de los servicios disponibles en el sistema. En el siguiente código puedes ver una configuración sencilla del servidor por defecto.
 
