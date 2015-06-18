@@ -101,7 +101,7 @@ var project = require('pillars').configure({
 
 Por último tenemos los métodos que nos permiten administrar las **rutas** y **plugins** de nuestra aplicación, todas la rutas/controladores de nuestro proyecto se encuentran en el ObjectArray `project.routes` y los Plugins en `project.plugins`:
 
-- `project.routes.add(new Route())`: Añade una nueva ruta/controlador al sistema. Por medio de `remove()` y `get()` podremos eliminar y modificar respectivamente rutas ya insertadas. Cada objeto Route a su vez contiene una propiedad `.routes` en la que podremos añadir sub rutas, pudiendo crear un árbol de rutas dependientes unas de otras, las rutas anidadas heredan las configuraciones de sus antecesores.
+- `project.routes.add(new Route())`: Añade un nuevo controlador al sistema. Por medio de `remove()` y `get()` podremos eliminar y obtener respectivamente controladores ya insertados o añadidos. Cada objeto *Route* a su vez contiene una propiedad `.routes` en la que podremos añadir subrutas, pudiendo crear un árbol de rutas dependientes unas de otras; las rutas anidadas heredan las configuraciones de sus antecesores.
 
 - `project.plugins.add(new Plugin())`: Añade un nuevo plugin al sistema. Por medio de `remove()` y `get()` podremos eliminar y modificar respectivamente plugins ya insertados. Pillars incluye por defecto varios plugins que realizan funciones fundamentales para el sistema, entre ellos el más importante es el plugin "Router".
 
