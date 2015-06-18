@@ -130,7 +130,7 @@ var myRoute = new Route({ // Configuración
 Route establece por defecto valores para las siguientes propiedades si no son especificadas:
 - .id: Por defecto se genera un identificador único para la ruta en caso de no especificar uno.
 - .path: Por defecto es '/'
-- .method: por defecto es 'GET'
+- .method: por defecto son todos.
 
 Los objetos Route a su vez pueden tener sub-rutas, de la misma forma que podemos añadir objetos Route al entorno, podemos añadirlos también como 'hijos' de otro objeto Route, estos funcionarán como subrutas, permitiéndonos organizar el árbol de rutas de forma más orgánica y como veremos más adelante nos servirá para trabajar con propiedades por herencia y tener un control organizado sobre grupos de controladores.
 
