@@ -162,7 +162,7 @@ Es la solicitud HTTP, si ya has trabajado con Node.js estarás acostumbrado a lo
  - **`.ua`**: Un objeto con información sobre el agente de usuario, `.mobile` nos indica (*booleano*) si el cliente es un dispositivo móvil y el resto de propiedades nos aporta información sobre el sistema operativo y el navegador (os,engine,browser).
  - **`.ip`**: La dirección IP del cliente.
  - **`.accepts`**: Cabeceras accept ya resueltas y organizadas por prioridad.
- - **`.host`**: El nombre de host o dirección IP que se ha utilizado al realizar la petición.
+ - **`.host`**: El nombre de host o dirección IP al que se realiza la petición.
  - **`.method`**: El método utilizado por la petición (*GET,POST,PUT,DELETE,HEAD*).
  - **`.path`**: Ruta que se ha solicitado, exclusivamente el valor de la ruta sin la parte *host* ni *query*, este valor puede verse modificado internamente si por alguna razón una ruta es redirigida a otro punto del entorno, para conocer el *path* original tenemos la propiedad **`.originalPath`**.
  - **`.query`**: Un objeto con el contenido del *query* de la petición.
