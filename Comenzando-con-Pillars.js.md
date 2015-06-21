@@ -212,7 +212,7 @@ Desde cualquier Plugin con prioridad posterior a 'router.js' se tendrá acceso a
 - `gw.routing.inheritance`: Objeto con las propiedades del Route que atenderá la solicitud, propias y heredadas de otros Routes superiores.
 - `gw.routing.check(prop, preset)`: Utilidad para comprobar propiedades del Route pudiendo recibir el valor `preset` en caso de no estar definida.
 
-La propiedad `gw.routing` nos permite crear Plugins que sólo se ejecutarán ante configuraciones concretas de un *objeto route*, por ejemplo un Plugin que realize log como el ejemplo anterior pero sólo para objetos Route que tengan la propiedad 'log=true':
+Los Plugins junto con la ayuda de la propiedad `gw.routing`, nos permiten crear Plugins que sólo se ejecutarán ante configuraciones concretas de un *objeto route*, por ejemplo un Plugin que realize log como el ejemplo anterior pero sólo para objetos Route que tengan la propiedad 'log=true':
 
 ```javascript
 myPlugin = new Plugin({
