@@ -103,7 +103,7 @@ Por último tenemos los métodos que nos permiten administrar las **rutas** y **
 
 - `project.routes.add(new Route())`: Añade un nuevo controlador al sistema. Por medio de `remove()` y `get()` podremos eliminar y obtener respectivamente controladores ya insertados o añadidos. Cada objeto *route* a su vez contiene la propiedad `.routes`, en la que podremos añadir sub-controladores, pudiendo crear un árbol de controladores dependientes unos de otras; los controladores anidados heredan las configuraciones de sus antecesores.
 
-- `project.plugins.add(new Plugin())`: Añade un nuevo plugin al sistema. Por medio de `remove()` y `get()` podremos eliminar y modificar respectivamente plugins ya insertados. Pillars incluye por defecto varios plugins que realizan funciones fundamentales para el sistema, entre ellos el más importante es el plugin "Router".
+- `project.plugins.add(new Plugin())`: Añade un nuevo plugin al sistema. Por medio de `remove()` y `get()` podremos eliminar y modificar respectivamente plugins ya insertados. Pillars incluye por defecto varios plugins que realizan funciones fundamentales para el sistema, entre ellos el más importante es el plugin "router.js".
 
 
 ### Route
@@ -204,17 +204,15 @@ project.plugins.add(myPlugin);
 
 Este plugin de ejemplo envía a la consola los parámetros de cualquier solicitud recibida y pasa el control al siguiente plugin. Plugin a diferencia de Route recibe dos parámetros en el manejador 'gw' y 'next', next es un método que nos permite pasar el control al siguiente Plugin.
 
-Uno de los Plugins integrados, y más importante, es 'Router' que decide qué objeto Route es el encargado de atender una solicitud concreta, pasando el control al manejador de dicho Route cuando finaliza la cadena de Plugins.
+Uno de los Plugins integrados, y más importante, es 'router.js' que decide qué *objeto Route* es el encargado de atender una solicitud concreta. Cuando el control llega al Plugin 'router.js' este busca el *objecto route* adecuado para atender la solicitud. Si no encuentra un *objeto route* adecuado para atender la solicitud responde un *404* y detiene la *cadena de plugins*. En caso de encontrar uno, guarda la referencia en `gw.routing` y continua la ejecución de la *cadena de plugins*. Al finalizar la *cadena de plugins* se pasa el control al *handler* del *objecto route* seleccionado.
 
-Cuando el control llega al Plugin 'Router', éste busca el Route adecuado para la solicitud, en caso de encontrar uno guarda la referencia en la propiedad `routing` de Gangway y continua la ejecución de la cadena de plugins. En caso contrario reponde con un 404 y detiene la cadena de Plugins.
-
-Desde cualquier Plugin con prioridad posterior a 'Router' se tendrá acceso a la propiedad `gw.routing` que tiene el siguiente formato:
+Desde cualquier Plugin con prioridad posterior a 'router.js' se tendrá acceso a la propiedad `gw.routing` que tiene el siguiente formato:
 - `gw.routing.routes`: Cadena de Routes que se ha seguido si estos han sido anidados, en orden de descendencia.
 - `gw.routing.handlers`: Manejador o manejadores del Route que responderá a la ruta. Serán llamados al finalizar la cadena de Plugins.
-- `gw.routing.options`: Objeto con las propiedades del Route que atenderá la solicitud, propias y heredadas de otros Routes superiores.
+- `gw.routing.inheritance`: Objeto con las propiedades del Route que atenderá la solicitud, propias y heredadas de otros Routes superiores.
 - `gw.routing.check(prop, preset)`: Utilidad para comprobar propiedades del Route pudiendo recibir el valor `preset` en caso de no estar definida.
 
-La propiedad `gw.routing` nos permite crear Plugins que sólo se ejecutarán ante configuraciones concretas Route, por ejemplo un Plugin que realize log como el ejemplo anterior pero sólo para objetos Route que tengan la propiedad 'log=true':
+La propiedad `gw.routing` nos permite crear Plugins que sólo se ejecutarán ante configuraciones concretas de un *objeto route*, por ejemplo un Plugin que realize log como el ejemplo anterior pero sólo para objetos Route que tengan la propiedad 'log=true':
 
 ```javascript
 myPlugin = new Plugin({
@@ -229,6 +227,6 @@ myPlugin = new Plugin({
 project.plugins.add(myPlugin);
 ```
 
-Mediante Plugins podemos actuar tanto antes como después de pasar por el Router, pudiendo por ejemplo modificar la ruta o métodos antes del Router o comprobar propiedades del objeto Route cuando éste ya ha sido seleccionado. Cada Plugin puede modificar o extender las propiedades y métodos de Gangway para nuestro manejador, por ejemplo el Plugin 'sessions' nos ofrece la propiedad `gw.session` en la cual se encarga de insertar los valores almacenados en la sesión y guardar los cambios una vez finalizada la solicitud.
+Mediante Plugins podemos actuar tanto antes como después de pasar por el plugin 'router.js', pudiendo por ejemplo modificar la ruta o métodos de la solicitud antes de dicho plugin, o comprobar propiedades del *objeto Route* cuando éste ya ha sido seleccionado. Cada Plugin puede modificar o extender las propiedades y métodos de Gangway para nuestro manejador, por ejemplo el Plugin 'sessions' nos ofrece la propiedad `gw.session` en la cual se encarga de insertar los valores almacenados en la sesión y guardar los cambios una vez finalizada la solicitud.
 
 Los Plugins ofrecen una forma de añadir funcionalidades a Pillars.js o modificar su comportamiento general, esto es útil para crear Plugins genéricos que añadan funciones a cualquier proyecto o para realizar tareas comunes entre diferentes manejadores pudiendo disparar el Plugin sólo ante ciertas propiedades/configuraciones de Route.
