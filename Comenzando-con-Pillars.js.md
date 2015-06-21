@@ -227,6 +227,6 @@ myPlugin = new Plugin({
 project.plugins.add(myPlugin);
 ```
 
-Mediante Plugins podemos actuar tanto antes como después de pasar por el plugin 'router.js', pudiendo por ejemplo modificar la ruta o métodos de la solicitud antes de dicho plugin, o comprobar propiedades del *objeto Route* cuando éste ya ha sido seleccionado. Cada Plugin puede modificar o extender las propiedades y métodos de Gangway para nuestro manejador, por ejemplo el Plugin 'sessions' nos ofrece la propiedad `gw.session` en la cual se encarga de insertar los valores almacenados en la sesión y guardar los cambios una vez finalizada la solicitud.
+Mediante Plugins podemos actuar tanto antes como después de pasar por el plugin 'router.js', pudiendo por ejemplo modificar la ruta o métodos de la solicitud antes de dicho plugin, o comprobar propiedades del *objeto Route* cuando éste ya ha sido seleccionado. Cada Plugin puede modificar o extender las propiedades y métodos de Gangway, por ejemplo el Plugin 'sessions' nos ofrece la propiedad `gw.session` en la cual se encarga de insertar los valores almacenados en la sesión y guardar los cambios una vez finalizada la solicitud.
 
 Los Plugins ofrecen una forma de añadir funcionalidades a Pillars.js o modificar su comportamiento general, esto es útil para crear Plugins genéricos que añadan funciones a cualquier proyecto o para realizar tareas comunes entre diferentes manejadores pudiendo disparar el Plugin sólo ante ciertas propiedades/configuraciones de Route.
