@@ -38,7 +38,7 @@ project.routes.add(new Route({
   method: ['get','post']
 },function(gw){
   gw.html("<h1>Hello World!!</h1>");
-});
+}));
 ```
 
 > Podemos arrancar nuestra aplicación ejecutando el comando `node app.js` en el directorio de nuestro proyecto.
