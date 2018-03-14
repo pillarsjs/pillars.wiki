@@ -1,4 +1,4 @@
-####**Getting Started - ESPAÑOL**
+#### **Getting Started - ESPAÑOL**
  - [Alcance](https://github.com/pillarsjs/pillars/wiki/Alcance)
  - [Bienvenido](https://github.com/pillarsjs/pillars/wiki/Comenzando-con-Pillars.js#bienvenido-a-pillarsjs-un-framework-de-desarrollo-web-modular-y-escalable-en-nodejs)
  - [Preparar el entorno](https://github.com/pillarsjs/pillars/wiki/Comenzando-con-Pillars.js#preparando-el-entorno-solo-para-noveles-en-nodejs)
